@@ -15,8 +15,10 @@ export interface Sponsor {
   alto: number;
   /** Texto alternativo de la imagen. */
   alt: string;
-  /** Sitio institucional. */
+  /** Destino del enlace de la tarjeta. */
   href: string;
+  /** Cómo se anuncia el destino a lectores de pantalla (por defecto "sitio institucional"). */
+  destino?: string;
 }
 
 export const SPONSORS: Sponsor[] = [
@@ -28,7 +30,8 @@ export const SPONSORS: Sponsor[] = [
     ancho: 577,
     alto: 100,
     alt: 'Logotipo de ASODICOM — Uniendo Comunidades',
-    href: 'https://www.poreditar.com',
+    href: 'https://www.facebook.com/AsodicomEC/',
+    destino: 'página de Facebook',
   },
   {
     id: 'latamcifras',

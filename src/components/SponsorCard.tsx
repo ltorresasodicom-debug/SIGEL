@@ -2,13 +2,14 @@
 import type { Sponsor } from '@/lib/brand';
 
 export function SponsorCard({ sponsor }: { sponsor: Sponsor }) {
-  const { nombre, descripcion, logo, ancho, alto, alt, href } = sponsor;
+  const { nombre, descripcion, logo, ancho, alto, alt, href, destino = 'sitio institucional' } =
+    sponsor;
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${nombre} — sitio institucional (se abre en una pestaña nueva)`}
+      aria-label={`${nombre} — ${destino} (se abre en una pestaña nueva)`}
       className="group flex h-full flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white px-6 py-7 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
     >
       <img
