@@ -127,17 +127,45 @@ def buscar_col_alias(cabeceras: list[str], objetivos: tuple[str, ...]) -> int:
     return -1
 
 
+DELIMS = (";", ",", "\t")
+
+
+def _delim_datos(lineas: list[str], n_cabecera: int, min_cols: int) -> str | None:
+    """Elige el delimitador para las filas de datos. La cabecera y los datos no
+    siempre usan el mismo separador (cant-103: cabecera ';' y datos con TAB).
+
+    Se prefiere el delimitador cuya primera fila de datos produce un número de
+    columnas igual (o lo más cercano posible) al de la cabecera, exigiendo al
+    menos `min_cols`. No basta con "el primero que alcance min_cols": los
+    importes con coma de miles (`"1,503,400.00"`) hacen que probar ',' a ciegas
+    parta los números y genere columnas de más."""
+    primera = next((ln for ln in lineas if ln.strip()), None)
+    if primera is None:
+        return None
+    mejor, mejor_dist = None, None
+    for d in DELIMS:
+        n = len(next(csv.reader([primera], delimiter=d)))
+        if n < min_cols:
+            continue
+        dist = abs(n - n_cabecera)
+        if mejor_dist is None or dist < mejor_dist:
+            mejor, mejor_dist = d, dist
+    return mejor
+
+
 def localizar_tabla(texto: str) -> tuple[list[list[str]], int, int, int] | None:
     """Encuentra la tabla resumen dentro del CSV, tolerando variantes.
 
-    Algunos GAD exportan con delimitador coma en vez de punto y coma, o con
-    filas de título antes de la cabecera. Se intenta cada delimitador y se
+    Algunos GAD exportan con delimitador coma o TAB en vez de punto y coma, o
+    con filas de título antes de la cabecera. Se intenta cada delimitador y se
     busca la fila de cabecera (la que tiene Cuenta + Asignado + Devengado)
-    dentro de las primeras 30 filas. Devuelve (filas_datos, i_cuenta,
-    i_asignado, i_devengado) o None.
+    dentro de las primeras 30 filas. Como la cabecera y las filas de datos no
+    siempre comparten separador, los datos se reparsan con el delimitador que
+    mejor los divida. Devuelve (filas_datos, i_cuenta, i_asignado, i_devengado)
+    o None.
     """
     lineas = texto.splitlines()
-    for delim in (";", ","):
+    for delim in DELIMS:
         rows = list(csv.reader(lineas, delimiter=delim))
         for idx, row in enumerate(rows[:30]):
             cab = [norm_header(c) for c in row]
@@ -145,7 +173,11 @@ def localizar_tabla(texto: str) -> tuple[list[list[str]], int, int, int] | None:
             i_asig = buscar_col_alias(cab, COL_ASIGNADO)
             i_dev = buscar_col_alias(cab, COL_DEVENGADO)
             if i_cuenta >= 0 and i_asig >= 0 and i_dev >= 0 and len(row) >= 4:
-                return rows[idx + 1:], i_cuenta, i_asig, i_dev
+                data_lineas = lineas[idx + 1:]
+                min_cols = max(i_cuenta, i_asig, i_dev) + 1
+                data_delim = _delim_datos(data_lineas, len(row), min_cols) or delim
+                data_rows = list(csv.reader(data_lineas, delimiter=data_delim))
+                return data_rows, i_cuenta, i_asig, i_dev
     return None
 
 
@@ -163,7 +195,7 @@ def procesar_csv(path: Path) -> tuple[float, float, int]:
         preview = " | ".join(repr(ln[:120]) for ln in primeras)
         raise ValueError(
             f"sin cabecera Cuenta/Asignado/Devengado en las primeras 30 filas "
-            f"(delims probados ';' y ','; encoding {encoding}). Inicio: {preview}"
+            f"(delims probados ';', ',' y TAB; encoding {encoding}). Inicio: {preview}"
         )
     data_rows, i_cuenta, i_asig, i_dev = tabla
 
