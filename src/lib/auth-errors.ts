@@ -8,8 +8,9 @@ interface ErrorLike {
   message?: string | null;
 }
 
-// Mensajes reutilizados por código y por substring del message.
-const MSG = {
+// Mensajes reutilizados por código y por substring del message. Se exporta
+// como única fuente de verdad: p. ej. LoginPage reutiliza MSG.yaRegistrado.
+export const MSG = {
   emailRate:
     'El sistema de correo alcanzó su límite temporal. Espera unos minutos e inténtalo de nuevo, o avisa al administrador.',
   requestRate: 'Demasiados intentos. Espera un momento e inténtalo de nuevo.',

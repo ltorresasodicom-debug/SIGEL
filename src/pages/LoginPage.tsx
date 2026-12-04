@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Card } from '@/components/ui';
 import { Button } from '@/components/Button';
 import { signInWithEmail, signUpWithEmail } from '@/services/supabase/auth';
-import { mensajeErrorAuth } from '@/lib/auth-errors';
+import { mensajeErrorAuth, MSG } from '@/lib/auth-errors';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -80,7 +80,7 @@ export function LoginPage() {
       // Con confirmación por email activada, un email ya registrado
       // devuelve user con identities vacío en lugar de error.
       if (data.user && data.user.identities?.length === 0) {
-        setErr('Este email ya tiene una cuenta. Inicia sesión.');
+        setErr(MSG.yaRegistrado);
         return;
       }
       if (data.session) {
