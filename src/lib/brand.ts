@@ -41,6 +41,7 @@ export const SPONSORS: Sponsor[] = [
     ancho: 640,
     alto: 127,
     alt: 'Logotipo de Latam Cifras',
-    href: 'https://www.latamcifras.com',
+    href: 'https://www.instagram.com/latam.cifras/',
+    destino: 'perfil de Instagram',
   },
 ];
