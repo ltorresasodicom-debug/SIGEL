@@ -47,6 +47,20 @@ export interface AutoridadElecta {
   vice?: string | null;
   /** Fracción de votos válidos (0–1) en su circunscripción. */
   votosPct?: number | null;
+  /** false = escrutinio abierto: quien figura solo lidera y aún puede perder. */
+  definido?: boolean;
+}
+
+/** Estado del escrutinio de las seccionales 2026 (cabecera del JSON de electas). */
+export interface Eleccion2026 {
+  /** 'provisional' | 'oficial' según el CNE. */
+  estado: string;
+  /** % de actas escrutadas en el corte (0–100). */
+  actasPct: number | null;
+  /** Fecha ISO del corte usado. */
+  fechaCorte: string;
+  /** Hay directorio parroquial publicado. */
+  parroquias: boolean;
 }
 
 /** Presidente/a electo/a de una junta parroquial rural. */
@@ -124,4 +138,6 @@ export interface SigelData {
   asambleistas: Asambleista[];
   stats: SigelStats;
   geojson: GeoCollection | null;
+  /** Presente cuando hay autoridades electas 2026 publicadas. */
+  eleccion2026?: Eleccion2026;
 }

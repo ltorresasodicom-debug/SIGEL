@@ -236,6 +236,8 @@ function attachFinanzasDpe(data: SigelData, json: FinanzasDpeJson | null): void 
 export interface AutoridadesElectasJson {
   fuente: string;
   fecha_corte: string;
+  escrutinio?: { actas_pct?: number | null; estado?: string } | null;
+  parroquias?: boolean;
   byGadId: Record<string, AutoridadElecta>;
 }
 
@@ -255,11 +257,18 @@ export function attachAutoridadesElectas(
   hoy: Date = new Date(),
 ): void {
   if (!json?.byGadId) return;
+  data.eleccion2026 = {
+    estado: json.escrutinio?.estado ?? 'desconocido',
+    actasPct: json.escrutinio?.actas_pct ?? null,
+    fechaCorte: json.fecha_corte,
+    parroquias: json.parroquias === true,
+  };
   const asumieron = yaAsumieron(ELECCION_SECCIONAL.posesion, hoy);
   for (const g of data.gads) {
     const e = json.byGadId[g.id];
     if (!e) continue;
-    if (!asumieron) {
+    // Una carrera aún abierta nunca se promueve: sigue como aviso aparte.
+    if (!asumieron || e.definido === false) {
       g.electo = { ...e };
       continue;
     }

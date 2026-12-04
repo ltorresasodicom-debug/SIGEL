@@ -8,12 +8,25 @@ import { colorPorIngel } from '@/lib/colores';
 import { useRankingsPorGad } from '@/features/ranking';
 import { useParroquias } from '@/hooks/useParroquias';
 import { ELECCION_SECCIONAL, fechaPosesionLegible, yaAsumieron } from '@/config/electoral';
-import type { AutoridadElecta, FinanzasDpe, Gad, IndicadorDataset } from '@/types/sigel';
+import type {
+  AutoridadElecta,
+  Eleccion2026,
+  FinanzasDpe,
+  Gad,
+  IndicadorDataset,
+} from '@/types/sigel';
 
 const fmtUsd = new Intl.NumberFormat('es-EC', {
   style: 'currency',
   currency: 'USD',
   maximumFractionDigits: 0,
+});
+
+const fmtFechaEc = new Intl.DateTimeFormat('es-EC', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'America/Guayaquil',
 });
 
 const MESES_ES = [
@@ -169,7 +182,9 @@ export function GadPage() {
                     )}
                   </div>
                 </div>
-                {gad.electo && <AutoridadElectaAviso e={gad.electo} />}
+                {gad.electo && (
+                  <AutoridadElectaAviso e={gad.electo} eleccion={data?.eleccion2026} />
+                )}
               </div>
               <div className="rounded-xl bg-slate-50 p-6 text-center">
                 <div className="text-xs uppercase tracking-widest text-slate-500">INGEL</div>
@@ -258,7 +273,9 @@ export function GadPage() {
               </Card>
             )}
 
-            {gad.tipo === 'MUNICIPAL' && <JuntasParroquiales gad={gad} />}
+            {gad.tipo === 'MUNICIPAL' && data?.eleccion2026?.parroquias && (
+              <JuntasParroquiales gad={gad} />
+            )}
 
             <HistoricoRanking gadId={gad.id} />
 
@@ -274,20 +291,42 @@ export function GadPage() {
   );
 }
 
-/** Autoridad electa el 29-nov-2026 que aún no asume (periodo de transición). */
-function AutoridadElectaAviso({ e }: { e: AutoridadElecta }) {
+/**
+ * Autoridad electa el 29-nov-2026 que aún no asume (periodo de transición).
+ * Si la carrera sigue abierta (`definido === false`) solo se dice quién lidera.
+ */
+function AutoridadElectaAviso({ e, eleccion }: { e: AutoridadElecta; eleccion?: Eleccion2026 }) {
+  const abierta = e.definido === false;
+  const provisional = eleccion != null && eleccion.estado !== 'oficial';
   return (
-    <div className="mt-4 rounded-lg border border-sigel-primary/20 bg-sigel-primary/5 px-4 py-3 text-sm">
-      <div className="text-xs uppercase tracking-wider text-sigel-primary">
-        Autoridad electa · {ELECCION_SECCIONAL.periodoElecto}
+    <div
+      className={`mt-4 rounded-lg border px-4 py-3 text-sm ${
+        abierta ? 'border-amber-200 bg-amber-50' : 'border-sigel-primary/20 bg-sigel-primary/5'
+      }`}
+    >
+      <div
+        className={`text-xs uppercase tracking-wider ${
+          abierta ? 'text-amber-800' : 'text-sigel-primary'
+        }`}
+      >
+        {abierta
+          ? 'Por definir · escrutinio en curso'
+          : `Autoridad electa · ${ELECCION_SECCIONAL.periodoElecto}`}
       </div>
-      <div className="mt-0.5 font-semibold">{e.autoridad}</div>
+      <div className="mt-0.5 font-semibold">{abierta ? `Lidera: ${e.autoridad}` : e.autoridad}</div>
       {e.vice && <div className="text-xs text-slate-600">Viceprefectura: {e.vice}</div>}
       <div className="text-xs text-slate-500">
         {e.partido || '—'}
         {e.votosPct != null && ` · ${(e.votosPct * 100).toFixed(1)}% de votos válidos`}
-        {` · asume el ${fechaPosesionLegible()}`}
+        {!abierta && ` · asume el ${fechaPosesionLegible()}`}
       </div>
+      {provisional && (
+        <div className="mt-1 text-xs text-slate-500">
+          Resultados provisionales del CNE
+          {eleccion.actasPct != null && ` · ${eleccion.actasPct.toFixed(1)}% de actas`}
+          {eleccion.fechaCorte && ` · corte del ${fmtFechaEc.format(new Date(eleccion.fechaCorte))}`}
+        </div>
+      )}
     </div>
   );
 }

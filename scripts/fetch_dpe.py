@@ -154,6 +154,7 @@ PROVINCIA_ALIASES = {
     "sto dgo de los tsachilas": (
         "santo domingo de los tsachilas",
         "santo domingo",
+        "sto dgo tsachilas",  # grafía del CNE (seccionales 2026)
     ),
 }
 

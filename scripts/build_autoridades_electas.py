@@ -14,8 +14,13 @@ de los que dependen Supabase, los seeds, las URLs y el localStorage. El
 emparejamiento reutiliza los matchers de fetch_dpe.py (misma tabla de alias).
 
 Valida ANTES de escribir: 23/23 prefecturas, 221/221 alcaldías, un electo por
-circunscripción y ninguna colisión (dos circunscripciones → mismo GAD). Si algo
-falla, aborta sin tocar archivos (usa --parcial para publicar lo que cuadre).
+circunscripción y ninguna colisión (dos circunscripciones → mismo GAD). Con
+escrutinio provisional exige `definido` por carrera: las abiertas se publican
+como "lidera", nunca como electas. Cantones del CNE que SIGEL aún no modela
+(CANTONES_FUERA_DE_SIGEL) se omiten y se reportan. Si algo falla, aborta sin
+tocar archivos (usa --parcial para publicar lo que cuadre).
+
+Sin nombre de organización en la fuente, `partido` muestra "Lista N".
 
 Uso:
   python scripts/build_autoridades_electas.py [--entrada RUTA] [--salida-dir DIR] [--parcial]
@@ -44,6 +49,12 @@ SALIDA_DIR = ROOT / "public" / "data"
 # Debe coincidir con ELECCION_SECCIONAL.posesion en src/config/electoral.ts.
 POSESION_APP = "2027-05-14"
 CONECTORES = {"de", "del", "la", "las", "los", "y", "el", "en"}
+# Cantones que el CNE ya incluye pero SIGEL todavía no modela como GAD
+# (clave: (provincia, cantón) normalizados). Se omiten y se reportan; sumarlos
+# es una tarea aparte (geometría, códigos INEC, fila en public.gads).
+CANTONES_FUERA_DE_SIGEL = {
+    ("morona santiago", "sevilla don bosco"): "cantón creado después del listado de 221 de SIGEL",
+}
 
 
 def slugify(texto: str) -> str:
@@ -61,6 +72,15 @@ def titulo(texto: str) -> str:
         p if (i > 0 and p in CONECTORES) else p[:1].upper() + p[1:]
         for i, p in enumerate(palabras)
     )
+
+
+def organizacion(fila: dict) -> str:
+    """Nombre de la organización; si el CNE no lo publica, 'Lista N' (exacto y verificable)."""
+    nombre = (fila.get("organizacion") or "").strip()
+    if nombre:
+        return nombre
+    lista = str(fila.get("lista") or "").strip()
+    return f"Lista {lista}" if lista else ""
 
 
 def ganador(filas: list[dict]) -> tuple[dict | None, float | None, str]:
@@ -108,8 +128,23 @@ def main() -> int:
         grupos[f.get("dignidad")][clave].append(f)
 
     problemas: list[str] = []
+    omitidos: list[str] = []
+    abiertas: list[str] = []
     by_gad: dict[str, dict] = {}
     origen: dict[str, tuple] = {}
+    oficial = (fuente.get("escrutinio") or {}).get("estado") == "oficial"
+
+    def definido(g: dict, etiqueta: str) -> bool | None:
+        """Con resultados oficiales todo está definido; si son provisionales, el
+        dato es obligatorio: nunca se presenta como electo a quien solo lidera."""
+        if oficial:
+            return True
+        valor = g.get("definido")
+        if valor is None:
+            problemas.append(f"{etiqueta}: falta 'definido' en datos provisionales")
+        elif not valor:
+            abiertas.append(etiqueta)
+        return valor
 
     def asignar(gid: str, clave: tuple, registro: dict) -> None:
         if gid in by_gad:
@@ -126,12 +161,17 @@ def main() -> int:
         asignar(pid, clave, {
             "autoridad": titulo(g["candidato"]),
             "vice": titulo(g["binomio"]) if g.get("binomio") else None,
-            "partido": (g.get("organizacion") or "").strip(),
+            "partido": organizacion(g),
             "cargo": "PREFECTO",
             "votosPct": pct,
+            "definido": definido(g, f"PREFECTO {clave[0]}"),
         })
 
     for clave, filas in grupos["ALCALDE"].items():
+        motivo = CANTONES_FUERA_DE_SIGEL.get((norm(clave[0] or ""), norm(clave[1] or "")))
+        if motivo:
+            omitidos.append(f"ALCALDE {clave[1]} ({clave[0]}): {motivo}")
+            continue
         g, pct, err = ganador(filas)
         prov = resolver_provincia(clave[0] or "")
         cid = match_canton_nombre(clave[1] or "", idx_cant, prov or "") if prov else ""
@@ -140,9 +180,10 @@ def main() -> int:
             continue
         asignar(cid, clave, {
             "autoridad": titulo(g["candidato"]),
-            "partido": (g.get("organizacion") or "").strip(),
+            "partido": organizacion(g),
             "cargo": "ALCALDE",
             "votosPct": pct,
+            "definido": definido(g, f"ALCALDE {clave[1]} ({clave[0]})"),
         })
 
     # Presidente de junta = vocal electo más votado de la parroquia.
@@ -163,7 +204,7 @@ def main() -> int:
         parroquias[prov_slug][cid].append({
             "parroquia": titulo(clave[2]),
             "presidente": titulo(p["candidato"]),
-            "partido": (p.get("organizacion") or "").strip(),
+            "partido": organizacion(p),
         })
         n_juntas += 1
 
@@ -178,6 +219,10 @@ def main() -> int:
     n_alc = sum(1 for k in by_gad if k.startswith("cant-"))
     print(f"Prefecturas {n_pref}/{len(provincias)} · Alcaldías {n_alc}/{len(cantones)} · "
           f"Juntas parroquiales {n_juntas} en {len(parroquias)} provincias")
+    for o in omitidos:
+        print(f"· omitido: {o}")
+    if abiertas:
+        print(f"· {len(abiertas)} carrera(s) por definir (se publican como 'lidera'): {abiertas}")
     posesion_cne = fuente.get("posesion")
     if posesion_cne and posesion_cne != POSESION_APP:
         print(f"⚠ El CNE indica posesión {posesion_cne}; actualizar src/config/electoral.ts "
@@ -190,23 +235,27 @@ def main() -> int:
             print("Nada escrito. Corrige la fuente o usa --parcial.", file=sys.stderr)
             return 2
 
+    esc = fuente.get("escrutinio") or {}
     meta = {
         "fuente": f"CNE — {fuente.get('fuente', '')}".strip(" —"),
         "fecha_corte": fuente.get("fecha_descarga", ""),
-        "escrutinio": fuente.get("escrutinio"),
+        # Solo lo que consume la app; el detalle completo queda en data/sources/.
+        "escrutinio": {"estado": esc.get("estado"), "actas_pct": esc.get("actas_pct")},
     }
     orden = lambda k: (0 if k.startswith("prov") else 1, int(k.split("-")[1]))  # noqa: E731
     salida = args.salida_dir
     salida.mkdir(parents=True, exist_ok=True)
     (salida / "autoridades-electas-2026.json").write_text(
-        json.dumps({**meta, "byGadId": {k: by_gad[k] for k in sorted(by_gad, key=orden)}},
+        json.dumps({**meta, "parroquias": n_juntas > 0,
+                    "byGadId": {k: by_gad[k] for k in sorted(by_gad, key=orden)}},
                    ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
     dir_parr = salida / "parroquias-2026"
-    dir_parr.mkdir(exist_ok=True)
     for viejo in dir_parr.glob("*.json"):  # directorio 100 % generado
         viejo.unlink()
+    if parroquias:
+        dir_parr.mkdir(exist_ok=True)
     for slug, por_canton in parroquias.items():
         cuerpo = {k: sorted(v, key=lambda j: norm(j["parroquia"]))
                   for k, v in sorted(por_canton.items(), key=lambda kv: orden(kv[0]))}
