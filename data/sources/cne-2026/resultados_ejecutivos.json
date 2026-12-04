@@ -1,10 +1,10 @@
 {
  "fuente": "https://actas2027.cne.gob.ec/",
- "fecha_descarga": "2026-12-04T11:57:23+00:00",
+ "fecha_descarga": "2026-12-04T13:06:29+00:00",
  "escrutinio": {
   "actas_pct": 99.53,
   "estado": "provisional",
-  "nota": "Corte de los archivos de resultados del CNE: PREFECTO=PREFECTO_Y_VICEPREFECTO_2026.12.04_06.55.01.txt, ALCALDE=ALCALDE_2026.12.04_06.55.06.txt, VOCAL_JUNTA=VOCALES_DE_JUNTA_PARROQUIAL_RURAL_2026.12.04_06.55.51.txt. actas_pct = actas de ALCALDE en el archivo / JRV del catálogo (sin exterior). PREFECTO 98.04%, ALCALDE 99.53%, VOCALES 99.47%. El portal no declara los resultados como oficiales/proclamados: se publican en vivo cada ~5 min. definido (PREFECTO/ALCALDE): faltantes = max(0, actas_esperadas - actas_contadas); definido si faltantes = 0 o si el margen entre 1.º y 2.º supera faltantes × el máximo de votos válidos observado en una sola acta de la circunscripción; false si actas_esperadas es null. Nombres de candidatos leídos por OCR del texto impreso de un acta JRV por circunscripción (validado contra el número de lista); organización no publicada en la fuente (se deja null); VOCAL_JUNTA omitido: la fuente solo trae votos por organización."
+  "nota": "Corte de los archivos de resultados del CNE: PREFECTO=PREFECTO_Y_VICEPREFECTO_2026.12.04_08.05.01.txt, ALCALDE=ALCALDE_2026.12.04_08.05.05.txt, VOCAL_JUNTA=VOCALES_DE_JUNTA_PARROQUIAL_RURAL_2026.12.04_08.00.54.txt. actas_pct = actas de ALCALDE en el archivo / JRV del catálogo (sin exterior). PREFECTO 98.04%, ALCALDE 99.53%, VOCALES 99.47%. El portal no declara los resultados como oficiales/proclamados: se publican en vivo cada ~5 min. definido (PREFECTO/ALCALDE): faltantes = max(0, actas_esperadas - actas_contadas); definido si faltantes = 0 o si el margen entre 1.º y 2.º supera faltantes × el máximo de votos válidos observado en una sola acta de la circunscripción; false si actas_esperadas es null. Nombres de candidatos leídos por OCR del texto impreso de un acta JRV por circunscripción (validado contra el número de lista); organización no publicada en la fuente (se deja null); VOCAL_JUNTA omitido: la fuente solo trae votos por organización."
  },
  "posesion": null,
  "filas": [

@@ -22,8 +22,8 @@ Resultados de **PREFECTO** y **ALCALDE** de las elecciones seccionales del
   cada ~5 minutos (todos los archivos vigentes son de tipo `ESCRUTINIO`), y no
   declara proclamación ni resultados oficiales. Tampoco indica fecha de
   posesión (`posesion: null`).
-- **Corte:** archivos `PREFECTO_Y_VICEPREFECTO_2026.12.04_06.55.01.txt`, `ALCALDE_2026.12.04_06.55.06.txt` y `VOCALES_DE_JUNTA_PARROQUIAL_RURAL_2026.12.04_06.55.51.txt` (hora de Ecuador en el
-  nombre; certificados hasta el 2026-12-04 a las 11:56 UTC). Descarga: 2026-12-04T11:57:23+00:00.
+- **Corte:** archivos `PREFECTO_Y_VICEPREFECTO_2026.12.04_08.05.01.txt`, `ALCALDE_2026.12.04_08.05.05.txt` y `VOCALES_DE_JUNTA_PARROQUIAL_RURAL_2026.12.04_08.00.54.txt` (hora de Ecuador en el
+  nombre; certificados hasta el 2026-12-04 a las 13:05 UTC). Descarga: 2026-12-04T13:06:29+00:00.
 - **Denominador:** son las JRV del catálogo `/catalogos/geografia?juntas=`.
   En 18 provincias y 24 cantones el archivo trae **más** actas que las
   JRV del catálogo (probablemente juntas especiales añadidas después). Los
