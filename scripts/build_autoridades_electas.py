@@ -83,6 +83,20 @@ def organizacion(fila: dict) -> str:
     return f"Lista {lista}" if lista else ""
 
 
+def candidatos(filas: list[dict]) -> list[list]:
+    """[[nombre, organización, votos], …] de mayor a menor votación (para la pestaña de resultados)."""
+    orden = sorted(filas, key=lambda f: -int(f.get("votos") or 0))
+    return [[titulo(f["candidato"]), organizacion(f), int(f.get("votos") or 0)] for f in orden]
+
+
+def actas(filas: list[dict]) -> list | None:
+    """[contadas, esperadas] de la circunscripción, si la recolección los trae."""
+    f = filas[0]
+    if f.get("actas_contadas") is None:
+        return None
+    return [f.get("actas_contadas"), f.get("actas_esperadas")]
+
+
 def ganador(filas: list[dict]) -> tuple[dict | None, float | None, str]:
     """(fila electa, fracción de votos válidos, problema). Exige exactamente un electo."""
     electos = [f for f in filas if f.get("electo")]
@@ -133,6 +147,8 @@ def main() -> int:
     by_gad: dict[str, dict] = {}
     origen: dict[str, tuple] = {}
     oficial = (fuente.get("escrutinio") or {}).get("estado") == "oficial"
+    # Detalle por circunscripción para la pestaña "Resultados elecciones seccionales 2026".
+    resultados: dict[str, list[dict]] = {"prefecturas": [], "alcaldias": []}
 
     def definido(g: dict, etiqueta: str) -> bool | None:
         """Con resultados oficiales todo está definido; si son provisionales, el
@@ -166,11 +182,29 @@ def main() -> int:
             "votosPct": pct,
             "definido": definido(g, f"PREFECTO {clave[0]}"),
         })
+        resultados["prefecturas"].append({
+            "id": pid,
+            "provincia": provincias[int(pid.split("-")[1])]["provincia"],
+            "definido": by_gad[pid]["definido"] if pid in by_gad else None,
+            "actas": actas(filas),
+            "candidatos": candidatos(filas),
+        })
 
     for clave, filas in grupos["ALCALDE"].items():
         motivo = CANTONES_FUERA_DE_SIGEL.get((norm(clave[0] or ""), norm(clave[1] or "")))
         if motivo:
             omitidos.append(f"ALCALDE {clave[1]} ({clave[0]}): {motivo}")
+            # Sin GAD en SIGEL, pero su resultado sí se muestra en la pestaña.
+            electo = next((f for f in filas if f.get("electo")), filas[0])
+            resultados["alcaldias"].append({
+                "id": None,
+                "provincia": resolver_provincia(clave[0] or "") or titulo(clave[0] or ""),
+                "canton": titulo(clave[1] or ""),
+                "definido": True if oficial else electo.get("definido"),
+                "actas": actas(filas),
+                "candidatos": candidatos(filas),
+                "nota": motivo,
+            })
             continue
         g, pct, err = ganador(filas)
         prov = resolver_provincia(clave[0] or "")
@@ -184,6 +218,15 @@ def main() -> int:
             "cargo": "ALCALDE",
             "votosPct": pct,
             "definido": definido(g, f"ALCALDE {clave[1]} ({clave[0]})"),
+        })
+        sigel = cantones[int(cid.split("-")[1])]
+        resultados["alcaldias"].append({
+            "id": cid,
+            "provincia": sigel["provincia"],
+            "canton": sigel["canton"],
+            "definido": by_gad[cid]["definido"] if cid in by_gad else None,
+            "actas": actas(filas),
+            "candidatos": candidatos(filas),
         })
 
     # Presidente de junta = vocal electo más votado de la parroquia.
@@ -249,6 +292,13 @@ def main() -> int:
         json.dumps({**meta, "parroquias": n_juntas > 0,
                     "byGadId": {k: by_gad[k] for k in sorted(by_gad, key=orden)}},
                    ensure_ascii=False, indent=1),
+        encoding="utf-8",
+    )
+    # Pestaña de resultados: archivo propio, solo se descarga al abrir esa ruta.
+    resultados["prefecturas"].sort(key=lambda r: norm(r["provincia"]))
+    resultados["alcaldias"].sort(key=lambda r: (norm(r["provincia"]), norm(r["canton"])))
+    (salida / "resultados-seccionales-2026.json").write_text(
+        json.dumps({**meta, **resultados}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
     dir_parr = salida / "parroquias-2026"

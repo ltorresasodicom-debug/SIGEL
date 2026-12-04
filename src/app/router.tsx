@@ -23,6 +23,11 @@ const PerfilPage = lazy(() =>
   import('@/pages/PerfilPage').then((m) => ({ default: m.PerfilPage })),
 );
 const AdminPage = lazy(() => import('@/pages/AdminPage').then((m) => ({ default: m.AdminPage })));
+const ResultadosSeccionales2026Page = lazy(() =>
+  import('@/pages/ResultadosSeccionales2026Page').then((m) => ({
+    default: m.ResultadosSeccionales2026Page,
+  })),
+);
 const MetodologiaPage = lazy(() =>
   import('@/pages/MetodologiaPage').then((m) => ({ default: m.MetodologiaPage })),
 );
@@ -36,6 +41,7 @@ export function AppRoutes() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
+        <Route path="elecciones-2026" element={<ResultadosSeccionales2026Page />} />
         <Route path="ranking" element={<RankingPage />} />
         <Route path="mapa" element={<MapaPage />} />
         <Route path="gad/:id" element={<GadPage />} />

@@ -13,8 +13,15 @@ const AuthMenu = lazy(() =>
   import('@/components/AuthMenu').then((m) => ({ default: m.AuthMenu })),
 );
 
+// `short`: rótulo para pantallas < xl (el completo partiría el encabezado en dos líneas).
 const NAV = [
   { to: '/', label: 'Inicio', end: true },
+  {
+    to: '/elecciones-2026',
+    label: 'Resultados elecciones seccionales 2026',
+    short: 'Seccionales 2026',
+    end: false,
+  },
   { to: '/ranking', label: 'Ranking', end: false },
   { to: '/mapa', label: 'Mapa', end: false },
   { to: '/comparar', label: 'Comparar', end: false },
@@ -49,13 +56,22 @@ export function MainLayout() {
                 key={item.to}
                 to={item.to}
                 end={item.end}
+                aria-label={item.short ? item.label : undefined}
+                title={item.short ? item.label : undefined}
                 className={({ isActive }) =>
                   `whitespace-nowrap rounded-lg px-3 py-2 transition hover:bg-white/10 ${
                     isActive ? 'bg-white/15 font-semibold' : ''
                   }`
                 }
               >
-                {item.label}
+                {item.short ? (
+                  <>
+                    <span className="xl:hidden">{item.short}</span>
+                    <span className="hidden xl:inline">{item.label}</span>
+                  </>
+                ) : (
+                  item.label
+                )}
               </NavLink>
             ))}
           </nav>
