@@ -15,12 +15,8 @@ import type {
   Gad,
   IndicadorDataset,
 } from '@/types/sigel';
+import { fmtPct, fmtPuntaje, fmtUsd } from '@/lib/formato';
 
-const fmtUsd = new Intl.NumberFormat('es-EC', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0,
-});
 
 const fmtFechaEc = new Intl.DateTimeFormat('es-EC', {
   day: 'numeric',
@@ -58,17 +54,17 @@ function PanelFinanzasDpe({ d }: { d: FinanzasDpe | null }) {
           className="font-display text-3xl font-extrabold tabular-nums"
           style={{ color: colorPorIngel(ejecCapado) }}
         >
-          {ejec.toFixed(1)}%
+          {fmtPct(ejec / 100)}
         </div>
       </div>
       <div className="mt-4 space-y-3 text-sm">
         <div className="flex justify-between">
           <span className="text-slate-600">Presupuesto anual</span>
-          <span className="font-display font-bold tabular-nums">{fmtUsd.format(d.presupuesto)}</span>
+          <span className="font-display font-bold tabular-nums">{fmtUsd(d.presupuesto)}</span>
         </div>
         <div className="flex justify-between">
           <span className="text-slate-600">Gasto anual</span>
-          <span className="font-display font-bold tabular-nums">{fmtUsd.format(d.gasto)}</span>
+          <span className="font-display font-bold tabular-nums">{fmtUsd(d.gasto)}</span>
         </div>
         <ProgressBar value={ejecCapado} color={colorPorIngel(ejecCapado)} />
       </div>
@@ -96,7 +92,7 @@ function PanelInec({ titulo, sigla, d }: { titulo: string; sigla: string; d: Ind
           className="font-display text-3xl font-extrabold tabular-nums"
           style={{ color: colorPorIngel(d.indice ?? 0) }}
         >
-          {d.indice != null ? d.indice.toFixed(1) : '—'}
+          {d.indice != null ? fmtPuntaje(d.indice) : '—'}
         </div>
       </div>
       <div className="mt-4 space-y-3">
@@ -110,7 +106,7 @@ function PanelInec({ titulo, sigla, d }: { titulo: string; sigla: string; d: Ind
             <div key={label}>
               <div className="mb-1 flex justify-between text-sm">
                 <span className="text-slate-600">{label}</span>
-                <span className="font-display font-bold tabular-nums">{v.toFixed(1)}</span>
+                <span className="font-display font-bold tabular-nums">{fmtPuntaje(v)}</span>
               </div>
               <ProgressBar value={v} color={colorPorIngel(v)} />
             </div>
@@ -174,7 +170,7 @@ export function GadPage() {
                     <div className="font-semibold">{gad.partido || '—'}</div>
                     {gad.porcentajeVotos != null && (
                       <div className="text-xs text-slate-500">
-                        {(gad.porcentajeVotos * 100).toFixed(1)}% en elecciones{' '}
+                        {fmtPct(gad.porcentajeVotos)} en elecciones{' '}
                         {gad.autoridadAnterior
                           ? ELECCION_SECCIONAL.anioNueva
                           : ELECCION_SECCIONAL.anioAnterior}
@@ -189,7 +185,7 @@ export function GadPage() {
               <div className="rounded-xl bg-slate-50 p-6 text-center">
                 <div className="text-xs uppercase tracking-widest text-slate-500">INGEL</div>
                 <div className="mt-1 font-display text-6xl font-extrabold tabular-nums text-sigel-primary">
-                  {gad.ingel.toFixed(1)}
+                  {fmtPuntaje(gad.ingel)}
                 </div>
                 <div className="mt-2 flex items-center justify-center gap-2">
                   <Badge nivel={gad.nivel} />
@@ -213,10 +209,10 @@ export function GadPage() {
                           />
                           <span className="font-medium">{d.nombre}</span>
                           <span className="text-xs text-slate-400">
-                            ({(d.peso * 100).toFixed(0)}%)
+                            ({fmtPct(d.peso, 0)})
                           </span>
                         </span>
-                        <span className="font-display font-bold tabular-nums">{v.toFixed(1)}</span>
+                        <span className="font-display font-bold tabular-nums">{fmtPuntaje(v)}</span>
                       </div>
                       <ProgressBar value={v} color={d.color} />
                     </div>
@@ -242,7 +238,7 @@ export function GadPage() {
                   <div key={label} className="rounded-lg bg-slate-50 p-4">
                     <div className="text-xs uppercase tracking-wider text-slate-500">{label}</div>
                     <div className="font-display text-2xl font-bold tabular-nums">
-                      {v.toFixed(1)}
+                      {fmtPuntaje(v)}
                     </div>
                   </div>
                 ))}
@@ -317,13 +313,13 @@ function AutoridadElectaAviso({ e, eleccion }: { e: AutoridadElecta; eleccion?: 
       {e.vice && <div className="text-xs text-slate-600">Viceprefectura: {e.vice}</div>}
       <div className="text-xs text-slate-500">
         {e.partido || '—'}
-        {e.votosPct != null && ` · ${(e.votosPct * 100).toFixed(1)}% de votos válidos`}
+        {e.votosPct != null && ` · ${fmtPct(e.votosPct)} de votos válidos`}
         {!abierta && ` · asume el ${fechaPosesionLegible()}`}
       </div>
       {provisional && (
         <div className="mt-1 text-xs text-slate-500">
           Resultados provisionales del CNE
-          {eleccion.actasPct != null && ` · ${eleccion.actasPct.toFixed(1)}% de actas`}
+          {eleccion.actasPct != null && ` · ${fmtPct(eleccion.actasPct / 100)} de actas`}
           {eleccion.fechaCorte && ` · corte del ${fmtFechaEc.format(new Date(eleccion.fechaCorte))}`}
         </div>
       )}
@@ -403,7 +399,7 @@ function HistoricoRanking({ gadId }: { gadId: string }) {
               <tr key={r.id} className="border-t border-line">
                 <td className="px-3 py-2 font-medium">{r.periodo}</td>
                 <td className="px-3 py-2 text-right font-display font-bold tabular-nums text-sigel-primary">
-                  {Number(r.score_total).toFixed(1)}
+                  {fmtPuntaje(Number(r.score_total))}
                 </td>
                 <td className="px-3 py-2 text-center">
                   <Badge nivel={r.nivel as Nivel} />

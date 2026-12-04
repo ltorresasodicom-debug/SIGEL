@@ -4,6 +4,7 @@ import autoTable from 'jspdf-autotable';
 import { DIMENSIONES } from '@/evaluation-engine';
 import type { EvaluacionGuardada } from '@/services/evaluaciones-local';
 import type { Gad } from '@/types/sigel';
+import { fmtPuntaje } from '@/lib/formato';
 
 export function exportarEvaluacionPdf(ev: EvaluacionGuardada, gad: Gad | undefined): void {
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
@@ -36,7 +37,7 @@ export function exportarEvaluacionPdf(ev: EvaluacionGuardada, gad: Gad | undefin
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(13);
   doc.text(
-    `INGEL ciudadano: ${ev.ingel.toFixed(1)}   ·   ${ev.nivel}   ·   IRI ${ev.iri.toFixed(1)}`,
+    `INGEL ciudadano: ${fmtPuntaje(ev.ingel)}   ·   ${ev.nivel}   ·   IRI ${fmtPuntaje(ev.iri)}`,
     40,
     214,
   );
@@ -44,7 +45,7 @@ export function exportarEvaluacionPdf(ev: EvaluacionGuardada, gad: Gad | undefin
   autoTable(doc, {
     startY: 234,
     head: [['Dimensión', 'Puntaje 0–100']],
-    body: DIMENSIONES.map((d) => [d.nombre, ev.dims[d.codigo].toFixed(1)]),
+    body: DIMENSIONES.map((d) => [d.nombre, fmtPuntaje(ev.dims[d.codigo])]),
     theme: 'striped',
     headStyles: { fillColor: [30, 58, 138] },
   });

@@ -3,6 +3,7 @@ import { Badge, Card, ProgressBar } from '@/components/ui';
 import { Button } from '@/components/Button';
 import { LikertScale } from '@/components/LikertScale';
 import type { Nivel } from '@/evaluation-engine/types';
+import { fmtPct } from '@/lib/formato';
 
 // Modelo de suma ponderada (Teoría del Comportamiento Planificado +
 // Inteligencia Afectiva + Marketing Político).
@@ -279,7 +280,7 @@ export function CalculadoraPage() {
               <div className="mb-5">
                 <div className="mb-1 flex justify-between text-xs text-slate-500">
                   <span>Bloque {b.paso - 2} de 3</span>
-                  <span>{Math.round(((b.paso - 2) / 3) * 100)}%</span>
+                  <span>{fmtPct((b.paso - 2) / 3, 0)}</span>
                 </div>
                 <ProgressBar value={((b.paso - 2) / 3) * 100} />
               </div>
@@ -332,7 +333,7 @@ export function CalculadoraPage() {
               className="mt-3 font-display text-6xl font-extrabold tabular-nums"
               style={{ color: resultado.pct <= 30 ? '#DC2626' : resultado.pct <= 60 ? '#F59E0B' : '#16A34A' }}
             >
-              {resultado.pct}%
+              {fmtPct(resultado.pct / 100, 0)}
             </div>
             <div className="text-xs text-slate-500">Índice de intención de voto</div>
             <div className="mt-2">
@@ -374,9 +375,9 @@ export function CalculadoraPage() {
                       <div className="mb-1 flex justify-between text-sm">
                         <span className="text-slate-600">
                           {vv.n}{' '}
-                          <span className="text-xs text-slate-400">({Math.round(vv.w * 100)}%)</span>
+                          <span className="text-xs text-slate-400">({fmtPct(vv.w, 0)})</span>
                         </span>
-                        <span className="font-display font-bold tabular-nums">{perf}%</span>
+                        <span className="font-display font-bold tabular-nums">{fmtPct(perf / 100, 0)}</span>
                       </div>
                       <ProgressBar
                         value={perf}

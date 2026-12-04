@@ -5,6 +5,7 @@ import { DIMENSIONES } from '@/evaluation-engine';
 import type { Nivel, Semaforo } from '@/evaluation-engine/types';
 import { useRankingDinamico } from '@/features/ranking';
 import { Badge, Card, DataBoundary, SemaforoDot, Stat } from '@/components/ui';
+import { fmtPuntaje } from '@/lib/formato';
 
 interface FilaTop {
   id: string;
@@ -107,7 +108,7 @@ export function Dashboard() {
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               <Stat value={stats?.municipales ?? '—'} label="Alcaldías" />
               <Stat value={stats?.provinciales ?? '—'} label="Prefecturas" />
-              <Stat value={stats ? stats.promedio.toFixed(1) : '—'} label="INGEL promedio" />
+              <Stat value={stats ? fmtPuntaje(stats.promedio) : '—'} label="INGEL promedio" />
               <Stat value={DIMENSIONES.length} label="Dimensiones" />
             </div>
 
@@ -153,7 +154,7 @@ export function Dashboard() {
                       </div>
                       <div className="text-right">
                         <div className="font-display text-2xl font-extrabold tabular-nums text-sigel-primary">
-                          {g.ingel.toFixed(1)}
+                          {fmtPuntaje(g.ingel)}
                         </div>
                         <Badge nivel={g.nivel} />
                       </div>

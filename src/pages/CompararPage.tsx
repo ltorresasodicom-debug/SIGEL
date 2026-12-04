@@ -6,6 +6,7 @@ import { Badge, Card, DataBoundary, ProgressBar, SemaforoDot } from '@/component
 import { colorPorIngel } from '@/lib/colores';
 import { filterByQuery } from '@/lib/fuzzy';
 import type { Gad } from '@/types/sigel';
+import { fmtPct, fmtPuntaje } from '@/lib/formato';
 
 const MAX = 4;
 
@@ -103,7 +104,7 @@ export function CompararPage() {
                           <span className="ml-2 text-xs text-muted">{g.provincia}</span>
                         </span>
                         <span className="flex-none font-display text-sm font-bold tabular-nums text-sigel-primary">
-                          {g.ingel.toFixed(1)}
+                          {fmtPuntaje(g.ingel)}
                         </span>
                       </button>
                     </li>
@@ -169,7 +170,7 @@ function TablaComparativa({ gads }: { gads: Gad[] }) {
                       g.ingel === mejor ? 'text-sigel-accent' : 'text-sigel-primary'
                     }`}
                   >
-                    {g.ingel.toFixed(1)}
+                    {fmtPuntaje(g.ingel)}
                   </span>
                   <Badge nivel={g.nivel} />
                   <SemaforoDot semaforo={g.semaforo} />
@@ -187,7 +188,7 @@ function TablaComparativa({ gads }: { gads: Gad[] }) {
                     aria-hidden="true"
                   />
                   <span className="font-medium">{d.nombre}</span>
-                  <span className="text-xs text-muted">({(d.peso * 100).toFixed(0)}%)</span>
+                  <span className="text-xs text-muted">({fmtPct(d.peso, 0)})</span>
                 </div>
               </td>
               {gads.map((g) => {
@@ -195,7 +196,7 @@ function TablaComparativa({ gads }: { gads: Gad[] }) {
                 return (
                   <td key={g.id} className="px-4 py-3 align-top">
                     <div className="mb-1 flex items-baseline justify-between gap-2">
-                      <span className="font-display font-bold tabular-nums">{v.toFixed(1)}</span>
+                      <span className="font-display font-bold tabular-nums">{fmtPuntaje(v)}</span>
                     </div>
                     <ProgressBar value={v} color={colorPorIngel(v)} />
                   </td>
@@ -208,7 +209,7 @@ function TablaComparativa({ gads }: { gads: Gad[] }) {
             {gads.map((g) => (
               <td key={g.id} className="px-4 py-3">
                 <span className="font-display text-lg font-bold tabular-nums text-slate-700">
-                  {g.iri.toFixed(1)}
+                  {fmtPuntaje(g.iri)}
                 </span>
               </td>
             ))}

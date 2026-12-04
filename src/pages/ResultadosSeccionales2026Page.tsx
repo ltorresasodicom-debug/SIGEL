@@ -9,22 +9,12 @@ import { Card, DataBoundary, ProgressBar, Stat } from '@/components/ui';
 import { filterByQuery } from '@/lib/fuzzy';
 import { normalize } from '@/lib/normalize';
 import { fechaPosesionLegible } from '@/config/electoral';
+import { fmtNumero, fmtPct } from '@/lib/formato';
 import { useResultados2026 } from '@/hooks/useResultados2026';
 import type { Circunscripcion, Resultados2026Json } from '@/services/resultados-2026';
 
 type Dignidad = 'alcaldias' | 'prefecturas';
 
-const fmtNum = new Intl.NumberFormat('es-EC');
-const fmtPct = new Intl.NumberFormat('es-EC', {
-  style: 'percent',
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
-/** Puntos porcentuales (ventaja entre el 1.º y el 2.º). */
-const fmtPts = new Intl.NumberFormat('es-EC', {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
 const fmtFecha = new Intl.DateTimeFormat('es-EC', {
   day: 'numeric',
   month: 'long',
@@ -155,14 +145,14 @@ function Resultados({ data }: { data: Resultados2026Json }) {
         }`}
       >
         <strong>{provisional ? 'Resultados provisionales' : 'Resultados oficiales'}</strong>
-        {actasPct != null && ` · ${fmtPct.format(actasPct / 100)} de actas escrutadas`}
+        {actasPct != null && ` · ${fmtPct(actasPct / 100)} de actas escrutadas`}
         {corte && ` · corte del ${corte}`}.
         {provisional && ' Pueden cambiar hasta la proclamación oficial del CNE.'}
       </div>
 
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat
-          value={actasPct != null ? fmtPct.format(actasPct / 100) : '—'}
+          value={actasPct != null ? fmtPct(actasPct / 100) : '—'}
           label="Actas de alcaldía escrutadas"
         />
         <Stat value={data.prefecturas.length} label="Prefecturas" />
@@ -289,12 +279,12 @@ function FilaResultado({ f }: { f: Fila }) {
           )}
           <div className="w-20 shrink-0 text-right tabular-nums sm:w-32">
             <div className="font-display font-bold">
-              {lider && total > 0 ? fmtPct.format(lider[2] / total) : '—'}
+              {lider && total > 0 ? fmtPct(lider[2] / total) : '—'}
             </div>
             {f.margen != null && (
               <div className="text-xs text-slate-500" title="Ventaja sobre el segundo lugar">
                 <span className="sr-only sm:not-sr-only">ventaja </span>+
-                {fmtPts.format(f.margen * 100)} pts
+                {fmtNumero(f.margen * 100, 1)} pts
               </div>
             )}
           </div>
@@ -317,8 +307,8 @@ function FilaResultado({ f }: { f: Fila }) {
                     <span className="whitespace-nowrap text-slate-500">· {org}</span>
                   </span>
                   <span className="shrink-0 tabular-nums text-slate-600">
-                    {fmtNum.format(votos)} ·{' '}
-                    <strong>{total > 0 ? fmtPct.format(votos / total) : '—'}</strong>
+                    {fmtNumero(votos)} ·{' '}
+                    <strong>{total > 0 ? fmtPct(votos / total) : '—'}</strong>
                   </span>
                 </div>
                 <div aria-hidden="true">
@@ -332,10 +322,10 @@ function FilaResultado({ f }: { f: Fila }) {
           </ol>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <span>
-              {fmtNum.format(total)} votos válidos
+              {fmtNumero(total)} votos válidos
               {c.actas &&
-                ` · ${fmtNum.format(c.actas[0])}${
-                  c.actas[1] != null ? ` de ${fmtNum.format(c.actas[1])}` : ''
+                ` · ${fmtNumero(c.actas[0])}${
+                  c.actas[1] != null ? ` de ${fmtNumero(c.actas[1])}` : ''
                 } actas`}
               {abierta && ' · el primer lugar aún puede cambiar'}
             </span>

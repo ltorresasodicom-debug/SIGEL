@@ -25,6 +25,7 @@ import { useGuardarEvaluacion, useMisEvaluaciones } from '@/features/evaluation'
 import { isSupabaseConfigured } from '@/lib/supabase';
 import { useAuth } from '@/hooks/useAuth';
 import type { EvaluacionRow } from '@/types/domain';
+import { fmtPct, fmtPuntaje } from '@/lib/formato';
 
 const NDIM = DIMENSIONES_CIUDADANAS.length;
 const LAST = NDIM + 1;
@@ -226,7 +227,7 @@ export function EvaluarPage() {
                               <div className="text-xs text-slate-500">
                                 {new Date(e.created_at).toLocaleString('es-EC')} · INGEL{' '}
                                 <strong className="text-sigel-primary">
-                                  {Number(e.ingel).toFixed(1)}
+                                  {fmtPuntaje(Number(e.ingel))}
                                 </strong>
                               </div>
                             </div>
@@ -273,7 +274,7 @@ export function EvaluarPage() {
                           <div className="font-semibold">{g ? g.nombre : 'GAD'}</div>
                           <div className="text-xs text-slate-500">
                             {new Date(e.fecha).toLocaleString('es-EC')} · INGEL{' '}
-                            <strong className="text-sigel-primary">{e.ingel.toFixed(1)}</strong>
+                            <strong className="text-sigel-primary">{fmtPuntaje(e.ingel)}</strong>
                           </div>
                         </div>
                         <Badge nivel={e.nivel} />
@@ -326,7 +327,7 @@ export function EvaluarPage() {
               <div className="text-xs text-slate-500">Tu evaluación de</div>
               <div className="font-display text-xl font-bold">{gad?.nombre}</div>
               <div className="mt-2 font-display text-6xl font-extrabold tabular-nums text-sigel-primary">
-                {resultado.ingel.toFixed(1)}
+                {fmtPuntaje(resultado.ingel)}
               </div>
               <div className="text-xs text-slate-500">INGEL ciudadano (0–100)</div>
               <div className="mt-2 flex items-center justify-center gap-3">
@@ -334,7 +335,7 @@ export function EvaluarPage() {
                 <SemaforoDot semaforo={resultado.semaforo} label />
               </div>
               <div className="mt-2 text-sm text-slate-500">
-                Índice de riesgo institucional (IRI): <strong>{resultado.iri.toFixed(1)}</strong>
+                Índice de riesgo institucional (IRI): <strong>{fmtPuntaje(resultado.iri)}</strong>
               </div>
             </Card>
 
@@ -348,7 +349,7 @@ export function EvaluarPage() {
                     <div key={d.id}>
                       <div className="mb-1 flex justify-between text-sm">
                         <span className="font-medium">{d.tituloCiudadano}</span>
-                        <span className="font-display font-bold tabular-nums">{v.toFixed(1)}</span>
+                        <span className="font-display font-bold tabular-nums">{fmtPuntaje(v)}</span>
                       </div>
                       <ProgressBar value={v} color={colorPorIngel(v)} />
                       <p className="mt-1 text-xs text-slate-500">{interp}</p>
@@ -444,7 +445,7 @@ function PasoDimension({
       <div className="mb-5">
         <div className="mb-1 flex justify-between text-xs text-slate-500">
           <span>Dimensión {indice} de {NDIM}</span>
-          <span>{pct}%</span>
+          <span>{fmtPct(pct / 100, 0)}</span>
         </div>
         <ProgressBar value={pct} />
       </div>

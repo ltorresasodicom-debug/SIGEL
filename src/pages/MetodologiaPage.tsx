@@ -1,5 +1,6 @@
 import { DIMENSIONES } from '@/evaluation-engine';
 import { Badge, Card, SemaforoDot } from '@/components/ui';
+import { fmtPct } from '@/lib/formato';
 
 const NIVELES = [
   ['90–100', 'EXCELENTE', 'VERDE', 'Referente nacional'],
@@ -42,7 +43,7 @@ export function MetodologiaPage() {
               </div>
             </div>
             <div className="font-display text-2xl font-extrabold tabular-nums text-sigel-primary">
-              {(d.peso * 100).toFixed(0)}%
+              {fmtPct(d.peso, 0)}
             </div>
           </Card>
         ))}

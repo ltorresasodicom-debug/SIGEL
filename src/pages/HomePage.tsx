@@ -3,6 +3,7 @@ import { DIMENSIONES } from '@/evaluation-engine';
 import { Card } from '@/components/ui';
 import { Button } from '@/components/Button';
 import { Dashboard } from '@/features/dashboard';
+import { fmtPct } from '@/lib/formato';
 
 const FEATURES = [
   ['📋', 'Crea tu evaluación', 'Califica a tu gobierno local en 8 dimensiones y obtén su INGEL.', '/evaluar'],
@@ -82,7 +83,7 @@ export function HomePage() {
                 <span className="h-2.5 w-8 flex-none rounded-full" style={{ background: d.color }} />
                 <span className="flex-1">{d.nombre}</span>
                 <span className="font-display text-xs font-bold tabular-nums opacity-80">
-                  {(d.peso * 100).toFixed(0)}%
+                  {fmtPct(d.peso, 0)}
                 </span>
               </div>
             ))}

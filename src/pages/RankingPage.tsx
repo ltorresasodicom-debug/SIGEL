@@ -9,6 +9,7 @@ import { Badge, Card, DataBoundary, SemaforoDot } from '@/components/ui';
 import { colorPorIngel } from '@/lib/colores';
 import type { Gad } from '@/types/sigel';
 import type { Nivel, Semaforo } from '@/evaluation-engine/types';
+import { fmtPuntaje } from '@/lib/formato';
 
 const PERIODO_FALLBACK = '2024';
 
@@ -282,7 +283,7 @@ export function RankingPage() {
                       <td className="hidden px-4 py-3 text-slate-600 sm:table-cell">{g.provincia}</td>
                       <td className="px-4 py-3 text-right">
                         <span className="font-display font-extrabold text-sigel-primary">
-                          {f.ingel.toFixed(1)}
+                          {fmtPuntaje(f.ingel)}
                         </span>
                         <span className="ml-2 inline-block h-1.5 w-14 overflow-hidden rounded-full bg-slate-200 align-middle">
                           <span

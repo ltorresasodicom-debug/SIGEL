@@ -9,6 +9,7 @@ import { DataBoundary } from '@/components/ui';
 import { SEMAFORO_COLOR } from '@/lib/colores';
 import { normalize } from '@/lib/normalize';
 import type { Gad } from '@/types/sigel';
+import { fmtPuntaje } from '@/lib/formato';
 
 const PERIODO_MAPA = '2024';
 
@@ -61,7 +62,7 @@ export function MapaPage() {
         const p = f.properties ?? {};
         lyr.bindTooltip(
           `<strong>${p['canton'] ?? ''}</strong><br>${p['provincia'] ?? ''}` +
-            (gad ? ` · INGEL ${gad.ingel.toFixed(1)}` : ' · sin datos'),
+            (gad ? ` · INGEL ${fmtPuntaje(gad.ingel)}` : ' · sin datos'),
           { sticky: true, direction: 'top' },
         );
         if (gad) lyr.on('click', () => navigate(`/gad/${gad.id}`));

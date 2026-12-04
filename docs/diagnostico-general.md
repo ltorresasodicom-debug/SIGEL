@@ -143,5 +143,6 @@ impresas; organización solo por número de lista ("Lista N").
   resultados, pero modelarlo como GAD es aparte (geometría, códigos INEC, fila
   en `public.gads`). Ver `CANTONES_FUERA_DE_SIGEL` en el script.
 - Nombres de organizaciones (registro del CNE) y binomio viceprefecto.
-- Formato numérico: la pestaña nueva usa `es-EC` (39,9 %); el resto de la app
-  usa `toFixed` (39.9 %). Conviene unificar a `es-EC`.
+- ~~Formato numérico~~ **Hecho:** toda la app formatea con `src/lib/formato.ts`
+  (`es-EC`: "39,9%", "126.162", "$1.234.567"). No usar `toFixed` para texto
+  visible; sí para CSS o cálculos.
