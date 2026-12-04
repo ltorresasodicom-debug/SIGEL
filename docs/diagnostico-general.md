@@ -107,3 +107,41 @@ elección.
 - Pendiente operativo del usuario (requiere red): correr
   `catastro --tipo ambos`, `presupuesto`, `csv`, `npm run seed:dpe:finanzas`,
   reaplicar el seed 0005 y recalcular el ranking 2024.
+
+## 7. Seccionales 29-nov-2026: autoridades electas (2026-12-04)
+
+**Diseño.** `public/data/electoral.json` queda congelado (autoridades en
+funciones 2023–2027): sus índices son los IDs `cant-N`/`prov-N`. Lo nuevo vive
+aparte y se acopla en un solo punto (`attachAutoridadesElectas`,
+`src/services/sigel-data.ts`); la fecha de posesión tiene una única fuente
+(`src/config/electoral.ts`, 14-may-2027) y desde ese día la app promueve sola a
+las autoridades electas (salvo carreras aún abiertas).
+
+| Archivo | Uso | Carga |
+|---|---|---|
+| `autoridades-electas-2026.json` (~5 KB gz) | aviso en la ficha y promoción en la posesión | con el dataset principal |
+| `resultados-seccionales-2026.json` (~24 KB gz) | pestaña `/elecciones-2026` | solo en esa ruta |
+| `parroquias-2026/<provincia>.json` | directorio parroquial | solo si el JSON de electas declara `parroquias: true` |
+
+**Fuente.** API pública del portal `actas2027.cne.gob.ec` (detalle en
+`data/sources/cne-2026/README.md`). Requiere el entorno cloud **"SIGEL"**, que
+permite ese host. Resultados **provisionales**; nombres por OCR de actas
+impresas; organización solo por número de lista ("Lista N").
+
+**Refrescar el corte** (hasta la proclamación):
+1. En el entorno "SIGEL": `python3 scripts/fetch_cne_2026.py --refresh`.
+2. `python3 scripts/build_autoridades_electas.py` (sin `--parcial`): valida
+   23/23 y 221/221, exige `definido` mientras sea provisional y no escribe nada
+   si algo falla.
+3. Build + commit de `data/sources/cne-2026/` y de los JSON de `public/data/`.
+
+**Pendiente.**
+- Juntas parroquiales: el CNE publica votos por organización y la presidencia
+  se define entre los vocales tras la posesión. El código está listo; falta una
+  fuente oficial de presidentes (p. ej. directorio posterior a la posesión).
+- Sevilla Don Bosco (Morona Santiago): cantón nuevo. Sale en la pestaña de
+  resultados, pero modelarlo como GAD es aparte (geometría, códigos INEC, fila
+  en `public.gads`). Ver `CANTONES_FUERA_DE_SIGEL` en el script.
+- Nombres de organizaciones (registro del CNE) y binomio viceprefecto.
+- Formato numérico: la pestaña nueva usa `es-EC` (39,9 %); el resto de la app
+  usa `toFixed` (39.9 %). Conviene unificar a `es-EC`.

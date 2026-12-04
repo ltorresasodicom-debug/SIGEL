@@ -1,0 +1,1742 @@
+{
+ "fuente": "CNE — https://actas2027.cne.gob.ec/",
+ "fecha_corte": "2026-12-04T11:57:23+00:00",
+ "escrutinio": {
+  "estado": "provisional",
+  "actas_pct": 99.53
+ },
+ "parroquias": false,
+ "byGadId": {
+  "prov-0": {
+   "autoridad": "Paolo Jose Carpio Arevalo",
+   "vice": null,
+   "partido": "Lista 7",
+   "cargo": "PREFECTO",
+   "votosPct": 0.2744,
+   "definido": true
+  },
+  "prov-1": {
+   "autoridad": "Anibal Coronel",
+   "vice": null,
+   "partido": "Lista 77",
+   "cargo": "PREFECTO",
+   "votosPct": 0.2726,
+   "definido": true
+  },
+  "prov-2": {
+   "autoridad": "Marcelo Jaramillo Calle",
+   "vice": null,
+   "partido": "Lista 20",
+   "cargo": "PREFECTO",
+   "votosPct": 0.4558,
+   "definido": true
+  },
+  "prov-3": {
+   "autoridad": "Julio Cesar Robles Guevara",
+   "vice": null,
+   "partido": "Lista 63",
+   "cargo": "PREFECTO",
+   "votosPct": 0.7133,
+   "definido": true
+  },
+  "prov-4": {
+   "autoridad": "Lourdes Tiban",
+   "vice": null,
+   "partido": "Lista 18",
+   "cargo": "PREFECTO",
+   "votosPct": 0.5343,
+   "definido": true
+  },
+  "prov-5": {
+   "autoridad": "Leonardo Sefla",
+   "vice": null,
+   "partido": "Lista 18-69",
+   "cargo": "PREFECTO",
+   "votosPct": 0.2323,
+   "definido": true
+  },
+  "prov-6": {
+   "autoridad": "Danilo Palacios",
+   "vice": null,
+   "partido": "Lista 7",
+   "cargo": "PREFECTO",
+   "votosPct": 0.2816,
+   "definido": true
+  },
+  "prov-7": {
+   "autoridad": "Javier Buitron Flores",
+   "vice": null,
+   "partido": "Lista 6",
+   "cargo": "PREFECTO",
+   "votosPct": 0.3957,
+   "definido": true
+  },
+  "prov-8": {
+   "autoridad": "Andres Guschmer",
+   "vice": null,
+   "partido": "Lista 7",
+   "cargo": "PREFECTO",
+   "votosPct": 0.3973,
+   "definido": false
+  },
+  "prov-9": {
+   "autoridad": "Paolina Vercoutere",
+   "vice": null,
+   "partido": "Lista 70-17",
+   "cargo": "PREFECTO",
+   "votosPct": 0.3869,
+   "definido": true
+  },
+  "prov-10": {
+   "autoridad": "Mario Mancino",
+   "vice": null,
+   "partido": "Lista 7",
+   "cargo": "PREFECTO",
+   "votosPct": 0.4246,
+   "definido": true
+  },
+  "prov-11": {
+   "autoridad": "Johnny Teran",
+   "vice": null,
+   "partido": "Lista 6",
+   "cargo": "PREFECTO",
+   "votosPct": 0.4712,
+   "definido": true
+  },
+  "prov-12": {
+   "autoridad": "Marcos Zambrano",
+   "vice": null,
+   "partido": "Lista 7",
+   "cargo": "PREFECTO",
+   "votosPct": 0.4247,
+   "definido": true
+  },
+  "prov-13": {
+   "autoridad": "Melina Barahona",
+   "vice": null,
+   "partido": "Lista 18",
+   "cargo": "PREFECTO",
+   "votosPct": 0.4895,
+   "definido": true
+  },
+  "prov-14": {
+   "autoridad": "Belen Tapia",
+   "vice": null,
+   "partido": "Lista 7",
+   "cargo": "PREFECTO",
+   "votosPct": 0.3543,
+   "definido": true
+  },
+  "prov-15": {
+   "autoridad": "Andre Granda",
+   "vice": null,
+   "partido": "Lista 63-20",
+   "cargo": "PREFECTO",
+   "votosPct": 0.3127,
+   "definido": true
+  },
+  "prov-16": {
+   "autoridad": "Alexandro Tonello",
+   "vice": null,
+   "partido": "Lista 2-17-70",
+   "cargo": "PREFECTO",
+   "votosPct": 0.352,
+   "definido": true
+  },
+  "prov-17": {
+   "autoridad": "Alejandro Lara",
+   "vice": null,
+   "partido": "Lista 7",
+   "cargo": "PREFECTO",
+   "votosPct": 0.3284,
+   "definido": true
+  },
+  "prov-18": {
+   "autoridad": "Karla Reategui",
+   "vice": null,
+   "partido": "Lista 2-4-12",
+   "cargo": "PREFECTO",
+   "votosPct": 0.5571,
+   "definido": true
+  },
+  "prov-19": {
+   "autoridad": "Yofre Poma",
+   "vice": null,
+   "partido": "Lista 3-18",
+   "cargo": "PREFECTO",
+   "votosPct": 0.6436,
+   "definido": true
+  },
+  "prov-20": {
+   "autoridad": "Ricardo Ramirez",
+   "vice": null,
+   "partido": "Lista 61",
+   "cargo": "PREFECTO",
+   "votosPct": 0.3095,
+   "definido": true
+  },
+  "prov-21": {
+   "autoridad": "Lady Cedeño",
+   "vice": null,
+   "partido": "Lista 2",
+   "cargo": "PREFECTO",
+   "votosPct": 0.3847,
+   "definido": true
+  },
+  "prov-22": {
+   "autoridad": "Dionicio Gonzabay",
+   "vice": null,
+   "partido": "Lista 62-69",
+   "cargo": "PREFECTO",
+   "votosPct": 0.2295,
+   "definido": true
+  },
+  "cant-0": {
+   "autoridad": "Edison Jose Sanchez",
+   "partido": "Lista 2-20-4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3341,
+   "definido": true
+  },
+  "cant-1": {
+   "autoridad": "Victor Guzman",
+   "partido": "Lista 2-8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3346,
+   "definido": true
+  },
+  "cant-2": {
+   "autoridad": "Juan Cristobal Lloret",
+   "partido": "Lista 63-17-1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3974,
+   "definido": true
+  },
+  "cant-3": {
+   "autoridad": "Janeth Garzon Gonzalez",
+   "partido": "Lista 17-63",
+   "cargo": "ALCALDE",
+   "votosPct": 0.417,
+   "definido": true
+  },
+  "cant-4": {
+   "autoridad": "Daniel Vallejo Arias",
+   "partido": "Lista 63-17-1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2902,
+   "definido": true
+  },
+  "cant-5": {
+   "autoridad": "Paulo Cantos Cañizares",
+   "partido": "Lista 111",
+   "cargo": "ALCALDE",
+   "votosPct": 0.7987,
+   "definido": true
+  },
+  "cant-6": {
+   "autoridad": "Jose Zamora Castro",
+   "partido": "Lista 17-20-4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2251,
+   "definido": true
+  },
+  "cant-7": {
+   "autoridad": "Boris Ochoa",
+   "partido": "Lista 17-63-2-1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3442,
+   "definido": true
+  },
+  "cant-8": {
+   "autoridad": "Hernan Ullauri Martinez",
+   "partido": "Lista 21",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5009,
+   "definido": true
+  },
+  "cant-9": {
+   "autoridad": "David Idrovo",
+   "partido": "Lista 62",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3006,
+   "definido": true
+  },
+  "cant-10": {
+   "autoridad": "Eddy Redrovan",
+   "partido": "Lista 82-4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3963,
+   "definido": true
+  },
+  "cant-11": {
+   "autoridad": "Leonel Velasquez",
+   "partido": "Lista 6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.41,
+   "definido": true
+  },
+  "cant-12": {
+   "autoridad": "Ernesto Guerrero",
+   "partido": "Lista 2",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3674,
+   "definido": true
+  },
+  "cant-13": {
+   "autoridad": "Byron Rubio",
+   "partido": "Lista 82-21",
+   "cargo": "ALCALDE",
+   "votosPct": 0.351,
+   "definido": true
+  },
+  "cant-14": {
+   "autoridad": "David Duchitanga",
+   "partido": "Lista 2",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4217,
+   "definido": true
+  },
+  "cant-15": {
+   "autoridad": "Luis Monar",
+   "partido": "Lista 77-4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5709,
+   "definido": true
+  },
+  "cant-16": {
+   "autoridad": "Mirian Galarza",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3194,
+   "definido": true
+  },
+  "cant-17": {
+   "autoridad": "Manuel Roberto Sierra Remache",
+   "partido": "Lista 23-6-4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.409,
+   "definido": true
+  },
+  "cant-18": {
+   "autoridad": "Sebastian Bonilla",
+   "partido": "Lista 23-6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4199,
+   "definido": true
+  },
+  "cant-19": {
+   "autoridad": "Inti Yumbay",
+   "partido": "Lista 8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.6099,
+   "definido": true
+  },
+  "cant-20": {
+   "autoridad": "Maria Angelica Aldaz Pacheco",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4819,
+   "definido": true
+  },
+  "cant-21": {
+   "autoridad": "Marcelo de Mora",
+   "partido": "Lista 77",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3616,
+   "definido": true
+  },
+  "cant-22": {
+   "autoridad": "Carlos Olmedo Palacios",
+   "partido": "Lista 2-4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2664,
+   "definido": true
+  },
+  "cant-23": {
+   "autoridad": "Miguel Angel Zhindon Espinoza",
+   "partido": "Lista 2-4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3227,
+   "definido": true
+  },
+  "cant-24": {
+   "autoridad": "Santiago Ordoñez Serpa",
+   "partido": "Lista 20",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4746,
+   "definido": true
+  },
+  "cant-25": {
+   "autoridad": "Hendri Oswaldo Tito Uruchima",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.662,
+   "definido": true
+  },
+  "cant-26": {
+   "autoridad": "Manuel Balboa",
+   "partido": "Lista 4-18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4644,
+   "definido": true
+  },
+  "cant-27": {
+   "autoridad": "Ximena Andrade Verdugo",
+   "partido": "Lista 20",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4169,
+   "definido": true
+  },
+  "cant-28": {
+   "autoridad": "Sara Castro Loja",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3681,
+   "definido": true
+  },
+  "cant-29": {
+   "autoridad": "Marcela Teresa Estrada Osejo",
+   "partido": "Lista 63-66",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4532,
+   "definido": true
+  },
+  "cant-30": {
+   "autoridad": "Roberth Jimenez Ayala",
+   "partido": "Lista 63-6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.443,
+   "definido": true
+  },
+  "cant-31": {
+   "autoridad": "German Villota Palma",
+   "partido": "Lista 66",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3575,
+   "definido": true
+  },
+  "cant-32": {
+   "autoridad": "Andres Ponce Lopez",
+   "partido": "Lista 12-4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3584,
+   "definido": true
+  },
+  "cant-33": {
+   "autoridad": "Jorge Orlando Reascos Nasmuta",
+   "partido": "Lista 63-21",
+   "cargo": "ALCALDE",
+   "votosPct": 0.6321,
+   "definido": true
+  },
+  "cant-34": {
+   "autoridad": "Andres Ruano Paredes",
+   "partido": "Lista 20",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3579,
+   "definido": true
+  },
+  "cant-35": {
+   "autoridad": "Juan Villamar",
+   "partido": "Lista 2-17-18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5224,
+   "definido": true
+  },
+  "cant-36": {
+   "autoridad": "Rodrigo Espin Villamarin",
+   "partido": "Lista 18-62",
+   "cargo": "ALCALDE",
+   "votosPct": 0.251,
+   "definido": true
+  },
+  "cant-37": {
+   "autoridad": "Cristian David Rosero Armijo",
+   "partido": "Lista 2-12-17",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4137,
+   "definido": true
+  },
+  "cant-38": {
+   "autoridad": "Livia Cabrera Molina",
+   "partido": "Lista 17",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3047,
+   "definido": true
+  },
+  "cant-39": {
+   "autoridad": "Juan Paul Pacheco",
+   "partido": "Lista 2",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4104,
+   "definido": true
+  },
+  "cant-40": {
+   "autoridad": "Ernesto Jami",
+   "partido": "Lista 18-2-3",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2721,
+   "definido": true
+  },
+  "cant-41": {
+   "autoridad": "Oscar Monge",
+   "partido": "Lista 8-1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4845,
+   "definido": true
+  },
+  "cant-42": {
+   "autoridad": "Remigio Roldan",
+   "partido": "Lista 62",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4856,
+   "definido": true
+  },
+  "cant-43": {
+   "autoridad": "Luis Bernardo Escobar Garces",
+   "partido": "Lista 101-123",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3314,
+   "definido": true
+  },
+  "cant-44": {
+   "autoridad": "Frantz Wilmer Joseph Narvaez",
+   "partido": "Lista 2-20",
+   "cargo": "ALCALDE",
+   "votosPct": 0.34,
+   "definido": true
+  },
+  "cant-45": {
+   "autoridad": "Manuel Inguillay Paca",
+   "partido": "Lista 20-17",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2297,
+   "definido": true
+  },
+  "cant-46": {
+   "autoridad": "Marco Maquisaca",
+   "partido": "Lista 23-6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3694,
+   "definido": true
+  },
+  "cant-47": {
+   "autoridad": "Juan Altamirano",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3629,
+   "definido": true
+  },
+  "cant-48": {
+   "autoridad": "Guillermo Lema",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5231,
+   "definido": true
+  },
+  "cant-49": {
+   "autoridad": "David Leon",
+   "partido": "Lista 21",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5209,
+   "definido": true
+  },
+  "cant-50": {
+   "autoridad": "Lourdes Mancero Fray",
+   "partido": "Lista 20-17",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5344,
+   "definido": true
+  },
+  "cant-51": {
+   "autoridad": "Maximiliano Nuñez",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2796,
+   "definido": true
+  },
+  "cant-52": {
+   "autoridad": "John Cherrez Anguizaca",
+   "partido": "Lista 8-67",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4334,
+   "definido": true
+  },
+  "cant-53": {
+   "autoridad": "Ruperto Franco",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.6166,
+   "definido": true
+  },
+  "cant-54": {
+   "autoridad": "Yuber Añazco Chamba",
+   "partido": "Lista 6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.553,
+   "definido": true
+  },
+  "cant-55": {
+   "autoridad": "Victor Manuel Nagua Nagua",
+   "partido": "Lista 125",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2636,
+   "definido": true
+  },
+  "cant-56": {
+   "autoridad": "Guillermo Serrano",
+   "partido": "Lista 6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2631,
+   "definido": true
+  },
+  "cant-57": {
+   "autoridad": "Mayra Ramirez Aponte",
+   "partido": "Lista 8-67",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3447,
+   "definido": true
+  },
+  "cant-58": {
+   "autoridad": "Angel Encalada Castillo",
+   "partido": "Lista 70-12",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4787,
+   "definido": true
+  },
+  "cant-59": {
+   "autoridad": "Andres Vazquez",
+   "partido": "Lista 17-18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3852,
+   "definido": true
+  },
+  "cant-60": {
+   "autoridad": "Rosa Adriana Carreño",
+   "partido": "Lista 21",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4349,
+   "definido": true
+  },
+  "cant-61": {
+   "autoridad": "Carlos Marquez Granja",
+   "partido": "Lista 17-70",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2392,
+   "definido": true
+  },
+  "cant-62": {
+   "autoridad": "Jose Luis Sangurima Loayza",
+   "partido": "Lista 6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5292,
+   "definido": true
+  },
+  "cant-63": {
+   "autoridad": "Luis Maldonado Quezada",
+   "partido": "Lista 8-67",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5436,
+   "definido": true
+  },
+  "cant-64": {
+   "autoridad": "Ligia Naula",
+   "partido": "Lista 1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4092,
+   "definido": true
+  },
+  "cant-65": {
+   "autoridad": "Pablo Lopez",
+   "partido": "Lista 88",
+   "cargo": "ALCALDE",
+   "votosPct": 0.427,
+   "definido": true
+  },
+  "cant-66": {
+   "autoridad": "Alfonso Aparicio",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2327,
+   "definido": true
+  },
+  "cant-67": {
+   "autoridad": "Francisco Castro",
+   "partido": "Lista 18-1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3959,
+   "definido": false
+  },
+  "cant-68": {
+   "autoridad": "Raul Ulloa de Souza",
+   "partido": "Lista 17",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4465,
+   "definido": true
+  },
+  "cant-69": {
+   "autoridad": "Yuri Colorado",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5675,
+   "definido": true
+  },
+  "cant-70": {
+   "autoridad": "Carlos Barcia",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.357,
+   "definido": true
+  },
+  "cant-71": {
+   "autoridad": "Elvis Mendoza",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5065,
+   "definido": true
+  },
+  "cant-72": {
+   "autoridad": "Carlos Astudillo Mosquera",
+   "partido": "Lista 6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5059,
+   "definido": true
+  },
+  "cant-73": {
+   "autoridad": "Jairo Guillermo Rodriguez Jow",
+   "partido": "Lista 6-75-23",
+   "cargo": "ALCALDE",
+   "votosPct": 0.6011,
+   "definido": true
+  },
+  "cant-74": {
+   "autoridad": "Sandy Gomez",
+   "partido": "Lista 1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4892,
+   "definido": true
+  },
+  "cant-75": {
+   "autoridad": "Mauricio Proaño",
+   "partido": "Lista 17",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3583,
+   "definido": false
+  },
+  "cant-76": {
+   "autoridad": "Maria Lucila Romero",
+   "partido": "Lista 17",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3455,
+   "definido": false
+  },
+  "cant-77": {
+   "autoridad": "Fidel Junior Zuñiga Sanchez",
+   "partido": "Lista 20-23",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4713,
+   "definido": false
+  },
+  "cant-78": {
+   "autoridad": "Fricson George",
+   "partido": "Lista 4-12-20",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2709,
+   "definido": true
+  },
+  "cant-79": {
+   "autoridad": "Alex Leon",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3048,
+   "definido": false
+  },
+  "cant-80": {
+   "autoridad": "Ernesto Cantos",
+   "partido": "Lista 6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3906,
+   "definido": false
+  },
+  "cant-81": {
+   "autoridad": "Mabel Tenezaca Lopez",
+   "partido": "Lista 1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3813,
+   "definido": true
+  },
+  "cant-82": {
+   "autoridad": "Mauricio Rosado",
+   "partido": "Lista 21",
+   "cargo": "ALCALDE",
+   "votosPct": 0.6957,
+   "definido": true
+  },
+  "cant-83": {
+   "autoridad": "Cynthia Viteri",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3628,
+   "definido": true
+  },
+  "cant-84": {
+   "autoridad": "Jorge Navarrete",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3879,
+   "definido": true
+  },
+  "cant-85": {
+   "autoridad": "David Ortiz Moran",
+   "partido": "Lista 4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4521,
+   "definido": true
+  },
+  "cant-86": {
+   "autoridad": "Francisco Cevallos",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3142,
+   "definido": true
+  },
+  "cant-87": {
+   "autoridad": "Christian Moreta",
+   "partido": "Lista 3",
+   "cargo": "ALCALDE",
+   "votosPct": 0.6373,
+   "definido": true
+  },
+  "cant-88": {
+   "autoridad": "Boris Garcia Rodriguez",
+   "partido": "Lista 3",
+   "cargo": "ALCALDE",
+   "votosPct": 0.433,
+   "definido": true
+  },
+  "cant-89": {
+   "autoridad": "Mayarlin Elena Barzola Bazurto",
+   "partido": "Lista 4-12-20",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4117,
+   "definido": false
+  },
+  "cant-90": {
+   "autoridad": "Luis Alfredo Suarez Bedor",
+   "partido": "Lista 1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.534,
+   "definido": true
+  },
+  "cant-91": {
+   "autoridad": "Nery Javier Jaramillo Toapanta",
+   "partido": "Lista 1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2947,
+   "definido": false
+  },
+  "cant-92": {
+   "autoridad": "Gilmar Balladares Espinoza",
+   "partido": "Lista 4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.263,
+   "definido": false
+  },
+  "cant-93": {
+   "autoridad": "Milton Moreno",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.499,
+   "definido": true
+  },
+  "cant-94": {
+   "autoridad": "Niels Olsen",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.6897,
+   "definido": true
+  },
+  "cant-95": {
+   "autoridad": "Danny Vizueta",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3645,
+   "definido": true
+  },
+  "cant-96": {
+   "autoridad": "Maria Fernanda Vargas",
+   "partido": "Lista 1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.8496,
+   "definido": true
+  },
+  "cant-97": {
+   "autoridad": "Cristhian Menendez Delgado",
+   "partido": "Lista 1-23",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4764,
+   "definido": true
+  },
+  "cant-98": {
+   "autoridad": "Cesar Escobar",
+   "partido": "Lista 8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.418,
+   "definido": true
+  },
+  "cant-99": {
+   "autoridad": "Alfaro Vallejo",
+   "partido": "Lista 103-62",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4093,
+   "definido": true
+  },
+  "cant-100": {
+   "autoridad": "Juan Arias",
+   "partido": "Lista 70-17",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4683,
+   "definido": true
+  },
+  "cant-101": {
+   "autoridad": "Tupac Amaru Anrango",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.425,
+   "definido": true
+  },
+  "cant-102": {
+   "autoridad": "Edwin Rene Arroyo",
+   "partido": "Lista 8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.331,
+   "definido": true
+  },
+  "cant-103": {
+   "autoridad": "Oswaldo Caviedes",
+   "partido": "Lista 108",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2879,
+   "definido": true
+  },
+  "cant-104": {
+   "autoridad": "Jose Adalberto Sarango Jima",
+   "partido": "Lista 8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5702,
+   "definido": true
+  },
+  "cant-105": {
+   "autoridad": "Rommel Duran Paute",
+   "partido": "Lista 107",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3442,
+   "definido": true
+  },
+  "cant-106": {
+   "autoridad": "Manuel Orbe Jumbo",
+   "partido": "Lista 6-23",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4864,
+   "definido": true
+  },
+  "cant-107": {
+   "autoridad": "Juan Jose Balcazar Torres",
+   "partido": "Lista 62",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4601,
+   "definido": true
+  },
+  "cant-108": {
+   "autoridad": "Estalin Cumbicus Jimenez",
+   "partido": "Lista 8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3829,
+   "definido": true
+  },
+  "cant-109": {
+   "autoridad": "Alvaro Pacheco",
+   "partido": "Lista 1-4-20",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4962,
+   "definido": true
+  },
+  "cant-110": {
+   "autoridad": "Jose Bolivar Castillo Vivanco",
+   "partido": "Lista 1-61",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2835,
+   "definido": true
+  },
+  "cant-111": {
+   "autoridad": "Edro Leopoldo Quito Orellana",
+   "partido": "Lista 2-12",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4019,
+   "definido": true
+  },
+  "cant-112": {
+   "autoridad": "Lucy Matilde Sanchez Armijos",
+   "partido": "Lista 1-4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2933,
+   "definido": true
+  },
+  "cant-113": {
+   "autoridad": "Solanda Pardo Jaramillo",
+   "partido": "Lista 8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4633,
+   "definido": true
+  },
+  "cant-114": {
+   "autoridad": "Julio Vismar Guerrero Vera",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3172,
+   "definido": true
+  },
+  "cant-115": {
+   "autoridad": "Jose Hernan Encalada Elizalde",
+   "partido": "Lista 73-17",
+   "cargo": "ALCALDE",
+   "votosPct": 0.433,
+   "definido": true
+  },
+  "cant-116": {
+   "autoridad": "Lilo Calva",
+   "partido": "Lista 6-23",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3981,
+   "definido": true
+  },
+  "cant-117": {
+   "autoridad": "Jairo Montaño Armijos",
+   "partido": "Lista 1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.549,
+   "definido": true
+  },
+  "cant-118": {
+   "autoridad": "Orli Renan Flores Guerrero",
+   "partido": "Lista 8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4195,
+   "definido": true
+  },
+  "cant-119": {
+   "autoridad": "Luis Javier Sanchez Moncayo",
+   "partido": "Lista 6-23",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4045,
+   "definido": true
+  },
+  "cant-120": {
+   "autoridad": "Jael Melo Olvera",
+   "partido": "Lista 21-102",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4919,
+   "definido": true
+  },
+  "cant-121": {
+   "autoridad": "Gustavo Barquet",
+   "partido": "Lista 100",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4215,
+   "definido": true
+  },
+  "cant-122": {
+   "autoridad": "Diana Anchundia",
+   "partido": "Lista 100",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4961,
+   "definido": true
+  },
+  "cant-123": {
+   "autoridad": "Yenny Dominguez Saltos",
+   "partido": "Lista 100",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5915,
+   "definido": true
+  },
+  "cant-124": {
+   "autoridad": "Eduardo Troncoso",
+   "partido": "Lista 8-21",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5436,
+   "definido": true
+  },
+  "cant-125": {
+   "autoridad": "Jordy Carriel",
+   "partido": "Lista 100",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3973,
+   "definido": true
+  },
+  "cant-126": {
+   "autoridad": "Elsy Ospina Garces",
+   "partido": "Lista 100",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2935,
+   "definido": true
+  },
+  "cant-127": {
+   "autoridad": "Galo Lara",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.24,
+   "definido": true
+  },
+  "cant-128": {
+   "autoridad": "Emilio Vera",
+   "partido": "Lista 8-91",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5305,
+   "definido": true
+  },
+  "cant-129": {
+   "autoridad": "Leyton Moreira Vasquez",
+   "partido": "Lista 1-91",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5395,
+   "definido": true
+  },
+  "cant-130": {
+   "autoridad": "Jorge Troya Fuertes",
+   "partido": "Lista 1-91",
+   "cargo": "ALCALDE",
+   "votosPct": 0.452,
+   "definido": true
+  },
+  "cant-131": {
+   "autoridad": "Jimmy Leonel Cordova Loor",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3743,
+   "definido": true
+  },
+  "cant-132": {
+   "autoridad": "Darwin Bajaña",
+   "partido": "Lista 3",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3666,
+   "definido": true
+  },
+  "cant-133": {
+   "autoridad": "Victor Ibarra",
+   "partido": "Lista 6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4449,
+   "definido": true
+  },
+  "cant-134": {
+   "autoridad": "Ledy Laura Muñoz",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3296,
+   "definido": true
+  },
+  "cant-135": {
+   "autoridad": "Raul Alberto Andrade Naveda",
+   "partido": "Lista 125",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3804,
+   "definido": true
+  },
+  "cant-136": {
+   "autoridad": "Mayra Cruz",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3865,
+   "definido": true
+  },
+  "cant-137": {
+   "autoridad": "Mayer Intriago",
+   "partido": "Lista 62-6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3252,
+   "definido": true
+  },
+  "cant-138": {
+   "autoridad": "Bairon Cevallos Mendoza",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5288,
+   "definido": true
+  },
+  "cant-139": {
+   "autoridad": "Samuel Cel",
+   "partido": "Lista 2",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4481,
+   "definido": true
+  },
+  "cant-140": {
+   "autoridad": "Johnny Cañarte",
+   "partido": "Lista 72",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2879,
+   "definido": true
+  },
+  "cant-141": {
+   "autoridad": "Cinthia Carbo",
+   "partido": "Lista 97",
+   "cargo": "ALCALDE",
+   "votosPct": 0.332,
+   "definido": true
+  },
+  "cant-142": {
+   "autoridad": "Jaime Estrada Bonilla",
+   "partido": "Lista 72-111",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3636,
+   "definido": true
+  },
+  "cant-143": {
+   "autoridad": "Jonathan Toro",
+   "partido": "Lista 1-8-61-63",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3179,
+   "definido": true
+  },
+  "cant-144": {
+   "autoridad": "Francis Mieles",
+   "partido": "Lista 2-4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.426,
+   "definido": true
+  },
+  "cant-145": {
+   "autoridad": "Alfonso Rodriguez",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5164,
+   "definido": true
+  },
+  "cant-146": {
+   "autoridad": "Patricia Saltos",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3241,
+   "definido": true
+  },
+  "cant-147": {
+   "autoridad": "Ignacio Hidrovo",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3957,
+   "definido": true
+  },
+  "cant-148": {
+   "autoridad": "Maria Jose Fernandez",
+   "partido": "Lista 62",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2847,
+   "definido": true
+  },
+  "cant-149": {
+   "autoridad": "Javier Navarro",
+   "partido": "Lista 62",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3481,
+   "definido": true
+  },
+  "cant-150": {
+   "autoridad": "Jose Luis Muñoz",
+   "partido": "Lista 62",
+   "cargo": "ALCALDE",
+   "votosPct": 0.559,
+   "definido": true
+  },
+  "cant-151": {
+   "autoridad": "Carolina Zambrano Mejia",
+   "partido": "Lista 12-17-20",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5599,
+   "definido": true
+  },
+  "cant-152": {
+   "autoridad": "Ingrid Bravo Ruiz",
+   "partido": "Lista 17-64",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3973,
+   "definido": true
+  },
+  "cant-153": {
+   "autoridad": "Manuel Antonio Gilces",
+   "partido": "Lista 1-8-61-63",
+   "cargo": "ALCALDE",
+   "votosPct": 0.294,
+   "definido": true
+  },
+  "cant-154": {
+   "autoridad": "Cesar Bernabe Cevallos",
+   "partido": "Lista 62",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3816,
+   "definido": true
+  },
+  "cant-155": {
+   "autoridad": "Jaime Mejia Reinoso",
+   "partido": "Lista 62",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5912,
+   "definido": true
+  },
+  "cant-156": {
+   "autoridad": "Fabian Intriago",
+   "partido": "Lista 103",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4456,
+   "definido": true
+  },
+  "cant-157": {
+   "autoridad": "Elvis Presley Torres Torres",
+   "partido": "Lista 62-6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.583,
+   "definido": true
+  },
+  "cant-158": {
+   "autoridad": "Jaime Naranza Nanchi",
+   "partido": "Lista 17",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4679,
+   "definido": true
+  },
+  "cant-159": {
+   "autoridad": "Marcelo Jaramillo",
+   "partido": "Lista 1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3014,
+   "definido": true
+  },
+  "cant-160": {
+   "autoridad": "Samir Antuni",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.347,
+   "definido": true
+  },
+  "cant-161": {
+   "autoridad": "Gabriela Ortiz",
+   "partido": "Lista 6-12-20-21-61",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4275,
+   "definido": true
+  },
+  "cant-162": {
+   "autoridad": "Bolivar Chacon",
+   "partido": "Lista 20",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5338,
+   "definido": true
+  },
+  "cant-163": {
+   "autoridad": "Kelly Cardenas",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3777,
+   "definido": true
+  },
+  "cant-164": {
+   "autoridad": "Christian Perez",
+   "partido": "Lista 105-12",
+   "cargo": "ALCALDE",
+   "votosPct": 0.361,
+   "definido": true
+  },
+  "cant-165": {
+   "autoridad": "Celestino Wisum",
+   "partido": "Lista 4-23",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4891,
+   "definido": true
+  },
+  "cant-166": {
+   "autoridad": "Cesar Vinicio Guaman",
+   "partido": "Lista 6-21-23-61",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4015,
+   "definido": true
+  },
+  "cant-167": {
+   "autoridad": "Miguel Molina",
+   "partido": "Lista 3-8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4122,
+   "definido": true
+  },
+  "cant-168": {
+   "autoridad": "Samuel Martinez",
+   "partido": "Lista 8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3406,
+   "definido": true
+  },
+  "cant-169": {
+   "autoridad": "Byron Medina",
+   "partido": "Lista 2-103-62-6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2631,
+   "definido": true
+  },
+  "cant-170": {
+   "autoridad": "Brandon Aliaga",
+   "partido": "Lista 6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5173,
+   "definido": true
+  },
+  "cant-171": {
+   "autoridad": "Jimmy Reyes Mariño",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4886,
+   "definido": true
+  },
+  "cant-172": {
+   "autoridad": "Mario Lopez",
+   "partido": "Lista 61-6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3936,
+   "definido": true
+  },
+  "cant-173": {
+   "autoridad": "Cristian Chimborazo",
+   "partido": "Lista 61-8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5783,
+   "definido": true
+  },
+  "cant-174": {
+   "autoridad": "Jaime Guevara",
+   "partido": "Lista 61",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4539,
+   "definido": true
+  },
+  "cant-175": {
+   "autoridad": "Cristian Yanez",
+   "partido": "Lista 63-20",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3307,
+   "definido": true
+  },
+  "cant-176": {
+   "autoridad": "Dennis de la Cruz Inlago",
+   "partido": "Lista 17-70",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2765,
+   "definido": true
+  },
+  "cant-177": {
+   "autoridad": "Wilson Castillo Hinojosa",
+   "partido": "Lista 1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2837,
+   "definido": true
+  },
+  "cant-178": {
+   "autoridad": "Edgar Ramiro Alcocer Pujota",
+   "partido": "Lista 8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3567,
+   "definido": true
+  },
+  "cant-179": {
+   "autoridad": "Ronal Montenegro Lozada",
+   "partido": "Lista 1",
+   "cargo": "ALCALDE",
+   "votosPct": 0.386,
+   "definido": true
+  },
+  "cant-180": {
+   "autoridad": "Victor Mieles",
+   "partido": "Lista 17",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4817,
+   "definido": true
+  },
+  "cant-181": {
+   "autoridad": "Pabel Muñoz",
+   "partido": "Lista 2-17-70",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3992,
+   "definido": true
+  },
+  "cant-182": {
+   "autoridad": "Santiago Morocho",
+   "partido": "Lista 12-20",
+   "cargo": "ALCALDE",
+   "votosPct": 0.1938,
+   "definido": true
+  },
+  "cant-183": {
+   "autoridad": "Marco Pesantez",
+   "partido": "Lista 6-106",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5113,
+   "definido": true
+  },
+  "cant-184": {
+   "autoridad": "Luis Amoroso",
+   "partido": "Lista 62",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3785,
+   "definido": true
+  },
+  "cant-185": {
+   "autoridad": "Santiago Gamboa",
+   "partido": "Lista 3",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4832,
+   "definido": true
+  },
+  "cant-186": {
+   "autoridad": "Walter Jacome",
+   "partido": "Lista 101",
+   "cargo": "ALCALDE",
+   "votosPct": 0.484,
+   "definido": true
+  },
+  "cant-187": {
+   "autoridad": "Rolando Balseca",
+   "partido": "Lista 20-18-2",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3791,
+   "definido": true
+  },
+  "cant-188": {
+   "autoridad": "Daniel Mosquera",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3923,
+   "definido": true
+  },
+  "cant-189": {
+   "autoridad": "Leonardo Maroto",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2578,
+   "definido": true
+  },
+  "cant-190": {
+   "autoridad": "Israel Chicaiza",
+   "partido": "Lista 6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5414,
+   "definido": true
+  },
+  "cant-191": {
+   "autoridad": "Darwin Gavilanez",
+   "partido": "Lista 62",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4025,
+   "definido": true
+  },
+  "cant-192": {
+   "autoridad": "Victor Zumba",
+   "partido": "Lista 61",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3249,
+   "definido": true
+  },
+  "cant-193": {
+   "autoridad": "Nelson Quiñonez",
+   "partido": "Lista 2",
+   "cargo": "ALCALDE",
+   "votosPct": 0.6492,
+   "definido": true
+  },
+  "cant-194": {
+   "autoridad": "Henrry Ordoñez",
+   "partido": "Lista 7",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5365,
+   "definido": true
+  },
+  "cant-195": {
+   "autoridad": "Milton Gonzalez",
+   "partido": "Lista 2-12",
+   "cargo": "ALCALDE",
+   "votosPct": 0.549,
+   "definido": true
+  },
+  "cant-196": {
+   "autoridad": "Ney Arrobo",
+   "partido": "Lista 63",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4623,
+   "definido": true
+  },
+  "cant-197": {
+   "autoridad": "Carlos Mejia",
+   "partido": "Lista 18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4802,
+   "definido": true
+  },
+  "cant-198": {
+   "autoridad": "Edgar Jimenez",
+   "partido": "Lista 2-17",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4139,
+   "definido": true
+  },
+  "cant-199": {
+   "autoridad": "Aida Sarango",
+   "partido": "Lista 3-18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5113,
+   "definido": true
+  },
+  "cant-200": {
+   "autoridad": "Maria Lalangui",
+   "partido": "Lista 102",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3771,
+   "definido": true
+  },
+  "cant-201": {
+   "autoridad": "Santiago Cabrera",
+   "partido": "Lista 1-6-23",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3945,
+   "definido": true
+  },
+  "cant-202": {
+   "autoridad": "Wilson Sanmartin",
+   "partido": "Lista 3-18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.6224,
+   "definido": true
+  },
+  "cant-203": {
+   "autoridad": "Luz Orozco",
+   "partido": "Lista 77-6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5325,
+   "definido": true
+  },
+  "cant-204": {
+   "autoridad": "Cecibel Prado",
+   "partido": "Lista 3-18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5169,
+   "definido": true
+  },
+  "cant-205": {
+   "autoridad": "Victor Gomez",
+   "partido": "Lista 3-18",
+   "cargo": "ALCALDE",
+   "votosPct": 0.378,
+   "definido": true
+  },
+  "cant-206": {
+   "autoridad": "Exon Haro",
+   "partido": "Lista 3",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4445,
+   "definido": true
+  },
+  "cant-207": {
+   "autoridad": "Esperanza Torres Barros",
+   "partido": "Lista 77-6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3717,
+   "definido": true
+  },
+  "cant-208": {
+   "autoridad": "Marcelo Casanova",
+   "partido": "Lista 8-61",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5668,
+   "definido": true
+  },
+  "cant-209": {
+   "autoridad": "Amada Cox",
+   "partido": "Lista 8",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3121,
+   "definido": true
+  },
+  "cant-210": {
+   "autoridad": "Ivan Lopez",
+   "partido": "Lista 3-20",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3674,
+   "definido": true
+  },
+  "cant-211": {
+   "autoridad": "Lizeth Hinojosa",
+   "partido": "Lista 2-12",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4455,
+   "definido": true
+  },
+  "cant-212": {
+   "autoridad": "Wilson Landa",
+   "partido": "Lista 3",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4497,
+   "definido": true
+  },
+  "cant-213": {
+   "autoridad": "Sandra Ocampo",
+   "partido": "Lista 103",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4688,
+   "definido": true
+  },
+  "cant-214": {
+   "autoridad": "Liliana Silva",
+   "partido": "Lista 2",
+   "cargo": "ALCALDE",
+   "votosPct": 0.329,
+   "definido": true
+  },
+  "cant-215": {
+   "autoridad": "Bruno Dede",
+   "partido": "Lista 20-2-4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.2716,
+   "definido": true
+  },
+  "cant-216": {
+   "autoridad": "Dennis Xavier Cordova Secaira",
+   "partido": "Lista 102",
+   "cargo": "ALCALDE",
+   "votosPct": 0.8013,
+   "definido": true
+  },
+  "cant-217": {
+   "autoridad": "Maria del Carmen Aquino",
+   "partido": "Lista 4",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3247,
+   "definido": true
+  },
+  "cant-218": {
+   "autoridad": "Pablo Gordillo",
+   "partido": "Lista 6",
+   "cargo": "ALCALDE",
+   "votosPct": 0.4884,
+   "definido": true
+  },
+  "cant-219": {
+   "autoridad": "Rolando Caiza Carrillo",
+   "partido": "Lista 6-101",
+   "cargo": "ALCALDE",
+   "votosPct": 0.5962,
+   "definido": true
+  },
+  "cant-220": {
+   "autoridad": "Brenda Flor Gil",
+   "partido": "Lista 6-8-23-103",
+   "cargo": "ALCALDE",
+   "votosPct": 0.3229,
+   "definido": true
+  }
+ }
+}
