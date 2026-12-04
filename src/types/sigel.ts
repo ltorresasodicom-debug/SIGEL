@@ -38,6 +38,24 @@ export interface FinanzasDpe {
   mesCorte: number;
 }
 
+/** Autoridad ejecutiva electa en las seccionales del 29-nov-2026. */
+export interface AutoridadElecta {
+  autoridad: string;
+  partido: string;
+  cargo: string;
+  /** Viceprefecto/a (binomio), solo en prefecturas. */
+  vice?: string | null;
+  /** Fracción de votos válidos (0–1) en su circunscripción. */
+  votosPct?: number | null;
+}
+
+/** Presidente/a electo/a de una junta parroquial rural. */
+export interface AutoridadParroquial {
+  parroquia: string;
+  presidente: string;
+  partido: string;
+}
+
 /** Gobierno local enriquecido (unidad central del modelo). */
 export interface Gad {
   id: string;
@@ -59,6 +77,10 @@ export interface Gad {
   featureId?: string;
   indicadores?: IndicadorInec;
   finanzasDpe?: FinanzasDpe;
+  /** Electa 2026 aún sin posesionarse (periodo de transición). */
+  electo?: AutoridadElecta;
+  /** Autoridad saliente, presente solo cuando la electa ya asumió. */
+  autoridadAnterior?: { autoridad: string; partido: string };
 }
 
 export interface Asambleista {

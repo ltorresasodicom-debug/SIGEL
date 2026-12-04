@@ -329,12 +329,33 @@ def cargar_indice_provincial() -> tuple[dict[str, str], dict[str, str]]:
 
 
 def match_canton(nombre: str, indices: tuple[dict[str, str], dict[str, str]]) -> str:
-    """Empareja un GAD con su cant-N: exacto → sin-puntuación → sufijo → fuzzy. '' si nada."""
-    by_norm, by_norm_np = indices
+    """Empareja un GAD (nombre institucional) con su cant-N. '' si nada."""
     canton = extraer_canton(nombre)
-    if not canton:
-        return ""
+    return match_canton_nombre(canton, indices) if canton else ""
+
+
+def match_canton_nombre(
+    canton: str,
+    indices: tuple[dict[str, str], dict[str, str]],
+    provincia: str = "",
+) -> str:
+    """Empareja un nombre de cantón sin prefijo institucional con su cant-N.
+
+    Orden: clave cualificada "<cantón> <provincia>" (desambigua Bolívar y Olmedo,
+    repetidos en dos provincias) → exacto → sin-puntuación → sufijo → fuzzy.
+    `provincia` debe venir con la grafía de electoral.json. '' si nada.
+    """
+    by_norm, by_norm_np = indices
     n = norm(canton)
+    if not n:
+        return ""
+    prov = norm(provincia)
+    if prov:
+        q = f"{n} {prov}"
+        if q in by_norm:
+            return by_norm[q]
+        if _strip_punct(q) in by_norm_np:
+            return by_norm_np[_strip_punct(q)]
     if n in by_norm:
         return by_norm[n]
     if _strip_punct(n) in by_norm_np:
@@ -352,12 +373,17 @@ def match_canton(nombre: str, indices: tuple[dict[str, str], dict[str, str]]) ->
 
 
 def match_provincia(nombre: str, indices: tuple[dict[str, str], dict[str, str]]) -> str:
-    """Empareja un GAD Provincial con su prov-N: exacto → sin-puntuación → fuzzy. '' si nada."""
-    by_norm, by_norm_np = indices
+    """Empareja un GAD Provincial (nombre institucional) con su prov-N. '' si nada."""
     provincia = extraer_provincia(nombre)
-    if not provincia:
-        return ""
+    return match_provincia_nombre(provincia, indices) if provincia else ""
+
+
+def match_provincia_nombre(provincia: str, indices: tuple[dict[str, str], dict[str, str]]) -> str:
+    """Empareja un nombre de provincia sin prefijo con su prov-N: exacto → sin-puntuación → fuzzy."""
+    by_norm, by_norm_np = indices
     n = norm(provincia)
+    if not n:
+        return ""
     if n in by_norm:
         return by_norm[n]
     if _strip_punct(n) in by_norm_np:

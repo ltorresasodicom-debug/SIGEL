@@ -74,7 +74,7 @@ export function RankingPage() {
   const fuse = useMemo(
     () =>
       new Fuse(filas, {
-        keys: ['gad.nombre', 'gad.autoridad', 'gad.provincia', 'gad.canton', 'gad.partido'],
+        keys: ['gad.nombre', 'gad.autoridad', 'gad.electo.autoridad', 'gad.provincia', 'gad.canton', 'gad.partido'],
         threshold: 0.32,
         ignoreLocation: true,
       }),

@@ -6,7 +6,9 @@ import { Badge, Card, DataBoundary, ProgressBar, SemaforoDot } from '@/component
 import { Button } from '@/components/Button';
 import { colorPorIngel } from '@/lib/colores';
 import { useRankingsPorGad } from '@/features/ranking';
-import type { FinanzasDpe, IndicadorDataset } from '@/types/sigel';
+import { useParroquias } from '@/hooks/useParroquias';
+import { ELECCION_SECCIONAL, fechaPosesionLegible, yaAsumieron } from '@/config/electoral';
+import type { AutoridadElecta, FinanzasDpe, Gad, IndicadorDataset } from '@/types/sigel';
 
 const fmtUsd = new Intl.NumberFormat('es-EC', {
   style: 'currency',
@@ -136,9 +138,21 @@ export function GadPage() {
                 <p className="mt-1 text-slate-600">{gad.provincia}</p>
                 <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <div className="text-xs uppercase tracking-wider text-slate-500">Autoridad</div>
+                    <div className="text-xs uppercase tracking-wider text-slate-500">
+                      {gad.electo ? 'Autoridad en funciones' : 'Autoridad'}
+                    </div>
                     <div className="font-semibold">{gad.autoridad}</div>
-                    <div className="text-xs text-slate-500">{gad.cargo}</div>
+                    <div className="text-xs text-slate-500">
+                      {gad.cargo} ·{' '}
+                      {gad.autoridadAnterior
+                        ? ELECCION_SECCIONAL.periodoElecto
+                        : ELECCION_SECCIONAL.periodoActual}
+                    </div>
+                    {gad.autoridadAnterior && (
+                      <div className="mt-1 text-xs text-slate-400">
+                        Administración anterior: {gad.autoridadAnterior.autoridad}
+                      </div>
+                    )}
                   </div>
                   <div>
                     <div className="text-xs uppercase tracking-wider text-slate-500">
@@ -147,11 +161,15 @@ export function GadPage() {
                     <div className="font-semibold">{gad.partido || '—'}</div>
                     {gad.porcentajeVotos != null && (
                       <div className="text-xs text-slate-500">
-                        {(gad.porcentajeVotos * 100).toFixed(1)}% en elecciones 2023
+                        {(gad.porcentajeVotos * 100).toFixed(1)}% en elecciones{' '}
+                        {gad.autoridadAnterior
+                          ? ELECCION_SECCIONAL.anioNueva
+                          : ELECCION_SECCIONAL.anioAnterior}
                       </div>
                     )}
                   </div>
                 </div>
+                {gad.electo && <AutoridadElectaAviso e={gad.electo} />}
               </div>
               <div className="rounded-xl bg-slate-50 p-6 text-center">
                 <div className="text-xs uppercase tracking-widest text-slate-500">INGEL</div>
@@ -240,6 +258,8 @@ export function GadPage() {
               </Card>
             )}
 
+            {gad.tipo === 'MUNICIPAL' && <JuntasParroquiales gad={gad} />}
+
             <HistoricoRanking gadId={gad.id} />
 
             <div className="mt-6 text-center">
@@ -251,6 +271,66 @@ export function GadPage() {
         )}
       </DataBoundary>
     </div>
+  );
+}
+
+/** Autoridad electa el 29-nov-2026 que aún no asume (periodo de transición). */
+function AutoridadElectaAviso({ e }: { e: AutoridadElecta }) {
+  return (
+    <div className="mt-4 rounded-lg border border-sigel-primary/20 bg-sigel-primary/5 px-4 py-3 text-sm">
+      <div className="text-xs uppercase tracking-wider text-sigel-primary">
+        Autoridad electa · {ELECCION_SECCIONAL.periodoElecto}
+      </div>
+      <div className="mt-0.5 font-semibold">{e.autoridad}</div>
+      {e.vice && <div className="text-xs text-slate-600">Viceprefectura: {e.vice}</div>}
+      <div className="text-xs text-slate-500">
+        {e.partido || '—'}
+        {e.votosPct != null && ` · ${(e.votosPct * 100).toFixed(1)}% de votos válidos`}
+        {` · asume el ${fechaPosesionLegible()}`}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Directorio de juntas parroquiales rurales del cantón: se pide bajo demanda
+ * (un archivo por provincia) y no se muestra si aún no hay datos publicados.
+ */
+function JuntasParroquiales({ gad }: { gad: Gad }) {
+  const { data } = useParroquias(gad.provincia);
+  const juntas = data?.byCanton[gad.id] ?? [];
+  if (juntas.length === 0) return null;
+  const asumieron = yaAsumieron();
+  return (
+    <Card className="mt-5">
+      <h2 className="font-display text-xl font-bold">Juntas parroquiales rurales</h2>
+      <p className="mb-4 mt-1 text-sm text-slate-500">
+        {asumieron
+          ? `Presidentes en funciones · periodo ${ELECCION_SECCIONAL.periodoElecto}.`
+          : `Presidentes electos el 29 de noviembre de 2026 · asumen el ${fechaPosesionLegible()}.`}{' '}
+        Fuente: CNE.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead className="text-xs uppercase tracking-wider text-slate-500">
+            <tr>
+              <th scope="col" className="py-2 pr-4 font-medium">Parroquia</th>
+              <th scope="col" className="py-2 pr-4 font-medium">Presidente/a</th>
+              <th scope="col" className="py-2 font-medium">Organización</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {juntas.map((j) => (
+              <tr key={j.parroquia}>
+                <td className="py-2 pr-4">{j.parroquia}</td>
+                <td className="py-2 pr-4 font-semibold">{j.presidente}</td>
+                <td className="py-2 text-slate-600">{j.partido || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Card>
   );
 }
 

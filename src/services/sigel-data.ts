@@ -15,8 +15,10 @@ import {
 import type { DimensionCodigo, Nivel, Semaforo } from '@/evaluation-engine/types';
 import { normalize } from '@/lib/normalize';
 import { resolveCantonName } from '@/lib/canton-aliases';
+import { ELECCION_SECCIONAL, yaAsumieron } from '@/config/electoral';
 import type {
   Asambleista,
+  AutoridadElecta,
   Coord,
   DimScoreMap,
   Gad,
@@ -231,6 +233,43 @@ function attachFinanzasDpe(data: SigelData, json: FinanzasDpeJson | null): void 
   }
 }
 
+export interface AutoridadesElectasJson {
+  fuente: string;
+  fecha_corte: string;
+  byGadId: Record<string, AutoridadElecta>;
+}
+
+/**
+ * Único punto de acople de las autoridades electas el 29-nov-2026.
+ *
+ * electoral.json (en funciones) no se toca: sus índices son los IDs. Antes de
+ * la posesión, la electa queda en `g.electo` (la ficha la muestra aparte);
+ * desde la posesión se promueve a `g.autoridad/partido/porcentajeVotos` y la
+ * saliente pasa a `g.autoridadAnterior`, de modo que ranking, Top 5, buscadores
+ * y comparador cambian solos. Corre después de calcular puntajes y estadísticas,
+ * así que no altera el INGEL sintético.
+ */
+export function attachAutoridadesElectas(
+  data: SigelData,
+  json: AutoridadesElectasJson | null,
+  hoy: Date = new Date(),
+): void {
+  if (!json?.byGadId) return;
+  const asumieron = yaAsumieron(ELECCION_SECCIONAL.posesion, hoy);
+  for (const g of data.gads) {
+    const e = json.byGadId[g.id];
+    if (!e) continue;
+    if (!asumieron) {
+      g.electo = { ...e };
+      continue;
+    }
+    g.autoridadAnterior = { autoridad: g.autoridad, partido: g.partido };
+    g.autoridad = e.autoridad;
+    g.partido = e.partido;
+    g.porcentajeVotos = e.votosPct ?? null;
+  }
+}
+
 async function fetchJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`No se pudo cargar ${url} (HTTP ${res.status})`);
@@ -239,11 +278,12 @@ async function fetchJson<T>(url: string): Promise<T> {
 
 /** Carga electoral.json + geojson + indicadores y construye el dataset SIGEL. */
 export async function cargarSigelData(): Promise<SigelData> {
-  const [raw, geo, indic, finanzas] = await Promise.all([
+  const [raw, geo, indic, finanzas, electas] = await Promise.all([
     fetchJson<RawElectoral>('/data/electoral.json'),
     fetchJson<GeoCollection>('/data/cantones-ec.geojson').catch(() => null),
     fetchJson<IndicadoresJson>('/data/indicadores_inec_2024.json').catch(() => null),
     fetchJson<FinanzasDpeJson>('/data/finanzas-dpe-2024.json').catch(() => null),
+    fetchJson<AutoridadesElectasJson>('/data/autoridades-electas-2026.json').catch(() => null),
   ]);
 
   const provincias: Gad[] = raw.provincias.map((p, idx) =>
@@ -315,6 +355,7 @@ export async function cargarSigelData(): Promise<SigelData> {
   attachGeo(data, geo);
   attachIndicadores(data, indic);
   attachFinanzasDpe(data, finanzas);
+  attachAutoridadesElectas(data, electas);
   return data;
 }
 
