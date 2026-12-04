@@ -1,7 +1,7 @@
 -- =============================================================================
 -- SIGEL — Mediciones reales DPE LOTAIP Núm. 6 2024-12
 --          → dimensión finanzas
--- Generado por scripts/build_seed_dpe_finanzas.py · 141 mediciones
+-- Generado por scripts/build_seed_dpe_finanzas.py · 142 mediciones
 -- Fuente: DPE LOTAIP Numeral 6  ·  Fecha observación: 2024-12-31
 -- Indicador: dpe_lotaip6_2024_ejecucion_presupuestaria (porcentaje)
 -- Metodología: ejecución presupuestaria = sum(Devengado)/sum(Asignado)*100,
@@ -80,6 +80,7 @@ insert into public.mediciones (gad_id, dimension, indicador, valor, unidad, valo
   ('cant-99', 'finanzas', 'dpe_lotaip6_2024_ejecucion_presupuestaria', 75.75, 'porcentaje', 75.75, 'DPE LOTAIP Numeral 6', DATE '2024-12-31'),
   ('cant-101', 'finanzas', 'dpe_lotaip6_2024_ejecucion_presupuestaria', 67.77, 'porcentaje', 67.77, 'DPE LOTAIP Numeral 6', DATE '2024-12-31'),
   ('cant-102', 'finanzas', 'dpe_lotaip6_2024_ejecucion_presupuestaria', 82.22, 'porcentaje', 82.22, 'DPE LOTAIP Numeral 6', DATE '2024-12-31'),
+  ('cant-103', 'finanzas', 'dpe_lotaip6_2024_ejecucion_presupuestaria', 77.93, 'porcentaje', 77.93, 'DPE LOTAIP Numeral 6', DATE '2024-12-31'),
   ('cant-105', 'finanzas', 'dpe_lotaip6_2024_ejecucion_presupuestaria', 54.36, 'porcentaje', 54.36, 'DPE LOTAIP Numeral 6', DATE '2024-12-31'),
   ('cant-106', 'finanzas', 'dpe_lotaip6_2024_ejecucion_presupuestaria', 5.91, 'porcentaje', 5.91, 'DPE LOTAIP Numeral 6', DATE '2024-12-31'),
   ('cant-107', 'finanzas', 'dpe_lotaip6_2024_ejecucion_presupuestaria', 32.64, 'porcentaje', 32.64, 'DPE LOTAIP Numeral 6', DATE '2024-12-31'),
