@@ -21,3 +21,6 @@ data/sources/dpe_openapi.json
 data/sources/dpe_catastro/
 data/sources/dpe_presupuesto/
 data/sources/dpe_csv/
+
+# Caché cruda de scripts/fetch_cne_2026.py (archivos de resultados del CNE, PDFs de actas y OCR; >5 MB).
+data/sources/cne-2026/raw/
